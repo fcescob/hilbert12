@@ -1,24 +1,27 @@
 import Research.Geometry.BranchMassChart
-import Research.Geometry.CMGoodModel
-import Research.Geometry.CMReflexDiagonal
-import Research.Geometry.ConductorTuple
-import Research.Geometry.CoprimeLifting
+import Research.Geometry.BranchNormalized
+import Research.Geometry.CMAffineCover
+import Research.Geometry.CMConjugate
+import Research.Geometry.CMNeron
+import Research.Geometry.CMNormValuations
+import Research.Geometry.CMReduction
+import Research.Geometry.CMSpreadLineFrobenius
+import Research.Geometry.CMSpreadLineGood
 import Research.Geometry.Dimension
 import Research.Geometry.DiskEvaluation
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
 import Research.Geometry.LinearizedJets
+import Research.Geometry.LubinCoordinatesCentralizer
 import Research.Geometry.PolynomialMass
+import Research.Geometry.PrimeOneFrob
 import Research.Geometry.ProperGraphSections
-import Research.Geometry.Purity
-import Research.Geometry.RankRayUnit
-import Research.Geometry.SemisimpleFamilyContinuity
 import Research.Geometry.SmoothCompletionJets
-import Research.Geometry.SplitValuations
+import Research.Geometry.SmoothParametersDimension
 import Research.Geometry.TangentDiskLimit
-import Research.Geometry.TowerControl
-import Research.Geometry.Terminal
+import Research.Geometry.TowerSemisimple
 import Research.Geometry.Transient
+import Research.Geometry.UniformChart
 import Research.Geometry.WildFrobenius
 
 /-! Scheme-theoretic results for the exact periodic-field problem. The target
@@ -65,6 +68,11 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms CMModel.Wild.frobeniusAt_descEnd
 #print axioms RankTest.ray_character_monomial
 #print axioms Model.agree_on_finite_tower
+#print axioms Model.finite_powered_branch
+#print axioms Model.eigenbasis_of_towerTests
+#print axioms CMModel.GoodModel.special_centralizer
+#print axioms CMModel.existsUnique_linear_extension
+#print axioms CMModel.hasInvariantAffineCover
 #print axioms integral_test
 #print axioms exponential_threshold
 end TorsionFields.Geometry

@@ -5,7 +5,7 @@ import Lean.Replay
 Walk the raw dependency graph (including opaque bodies and inductive families)
 rather than relying on cached axiom reports. Then submit the project and the
 non-mathlib proof dependencies to a fresh kernel. `sh verify.sh research`
-adds the integer-value theorems and the separate geometry lemmas.
+adds the integer-value theorems and the geometric development.
 -/
 open Lean
 
@@ -68,6 +68,19 @@ def main (args : List String) : IO Unit := do
                `TorsionFields.RayWave.Code.distribution,
                `TorsionFields.RayWave.Code.exact_density,
                `TorsionFields.RayWave.Concrete.integer_cubic,
+               `TorsionFields.Geometry.proper_periodicity,
+               `TorsionFields.Geometry.periodic_iff_terminal_preimage,
+               `TorsionFields.Geometry.Model.periodicField_eq_finiteField,
+               `TorsionFields.Geometry.Model.finiteField_abelian,
+               `TorsionFields.Geometry.zero_dimensional,
+               `TorsionFields.Geometry.norm_field,
+               `TorsionFields.Geometry.Model.stableSubsystem_periodicField,
+               `TorsionFields.Geometry.Model.finite_over_stable_iff,
+               `TorsionFields.Geometry.Disk.jets_of_fixing_finiteField,
+               `TorsionFields.Geometry.realizes_of_classified_no_cm,
+               `TorsionFields.Geometry.CMReflex.mem_diagonal_iff,
+               `TorsionFields.Geometry.integral_test,
+               `TorsionFields.Geometry.exponential_threshold,
                `TorsionFields.Rigidity.InverseSpectrum.frobenius_inverse_density,
                `TorsionFields.Rigidity.ProperRealization.realization,
                `TorsionFields.Rigidity.PrimeGrid.Split.padic_valuation,

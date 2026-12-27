@@ -20,10 +20,12 @@ import Research.ProperRealization
 import Research.InverseDensity
 import Research.Orbifold
 import Research.TowerLifting
+import Research.Geometry
 
 /-! The two analytic statements below are end-to-end theorems. The geometry
-files prove separate results used in the written argument, not the global
-classification of periodic fields of proper schemes. -/
+development includes proper periodicity, the classification in dimension
+zero, integral line models and the arithmetic lattice and dimension theorems.
+`Geometry.ExactProperFields` states the global classification problem. -/
 noncomputable section
 namespace TorsionFields
 open IntermediateField Hilbert12

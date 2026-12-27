@@ -1,0 +1,59 @@
+\section{Proper integral realizations}\label{realization}
+We construct the fields of Theorem~\ref{exact}. For a finite abelian extension $H/K$ take $\mathfrak m$ to be the product of its ramified finite primes and use the finite flat order
+\[
+ B=\{(a,b)\in\OO_H\times\OO_K:a-b\in\mathfrak m\OO_H\}.
+\]
+Away from $\mathfrak m$ use $(a,b)\mapsto(\Frob_v(a),b)$; at the remaining primes use $(a,b)\mapsto(b,b)$. These maps commute. At a bad prime the summand $\mathfrak m\OO_H$ of $B=\OO_K\oplus\mathfrak m\OO_H$ is square-zero modulo $v$, so projection to the scalar is Frobenius. The generic algebra is $H\times K$. Conversely a zero-dimensional generic fiber contributes only a finite field by Lemma~\ref{finite}.
+
+For $P_+$ use the projective line with the monic Chebyshev maps $C_{q_v}$, where $C_n(t+t^{-1})=t^n+t^{-n}$. The recurrence $C_{n+1}=X C_n-C_{n-1}$, $C_0=2,C_1=X$, gives integral coefficients. The defining identity gives composition and Frobenius reduction, and monicity extends the maps across infinity. A repetition of two iterates at a finite point forces $t^{q_v^i}=t^{\pm q_v^j}$ with $i\ne j$, so its parameter is torsion. Conversely torsion gives finite joint orbits. This proves the assertion by Lemma~\ref{properfacts}. Ordinary power maps on the projective line similarly realize $K\Q^{\ab}$.
+
+\begin{remark}[An open model]\label{openexample}
+Over $\Z$ take $\Gm/\Z[1/2]\amalg\Spec\Z$. On the first component use $z\mapsto z^p$ at odd $p$ and $z\mapsto z^4$ at $2$, and the identity on the second. This satisfies the Frobenius conditions; its whole periodic field is $\Q(\mu_{2^\infty})$. Indeed finite orbits on the first component are roots of unity. For a point of order $2^k m$ with $m$ odd and a candidate period of finite part $2^a N$ with $N$ odd, choose $b$ odd positive with $2b\equiv1\pmod{mN}$. The ideals $(2^a)$ and $(2^{a+1}b)$ are equivalent for this period. Equality of their actions implies $m\mid4^a(1-4b)$, hence $m=1$. Conversely a $2^k$-th root has period $2^k\infty$: on a positive integer $2^j c$ with $c$ odd the exponent is $4^j c$, determined modulo $2^k$ by the integer modulo $2^k$. This example also distinguishes the two point fields in the absence of properness.
+\end{remark}
+
+\subsection*{One type at a time}
+Let $C$ be the maximal CM subfield and let $D'$ be its Galois closure. Put $G'=\Gal(D'/\Q)$, $J_\Phi=\operatorname{Stab}_{G'}\Phi$, $D=(D')^{J_\Phi}$. The central conjugation sends $\Phi$ to its complement, so $D$ is CM of degree $\#(G'\cdot\Phi)$. On $D$ take the type
+\[
+ \Psi=\{gJ_\Phi:g^{-1}|_C\in\Phi\}.
+\]
+It is well-defined by the stabilizer condition, and its reflex field lies in $C$ by left invariance under $\Gal(D'/C)$. The computation in Lemma~\ref{wei} gives $N_{K,\Psi}=N_\Phi$ in the distinguished coordinate, with the other coordinates its conjugates. Thus $N_\Phi$ takes values in $\A_{D,f}^\times$. The intersection of this group with diagonal $(D')^\times$ is $D^\times$, and similarly after further extension.
+
+Fix a polarized object $A$ of type $(D,\Psi)$ with full $\OO_D$-action. Isomorphisms preserve the origin, the labeled action and the polarization homomorphism, not a choice of line bundle. A full marking at $N$ is an ordered list specifying all of $A[N]$. Write $H_N$ for the field of moduli over $K$ with such a marking, $H=H_1$. These are fields of definition of isomorphism classes. Use compatible markings when one level divides another.
+
+\begin{lemma}\label{marked}
+The union of the $H_N$ is $P_\Phi$, and $K\Q^{\ab}\subseteq P_\Phi$. For $N\ge3$ the marked object descends uniquely up to marked isomorphism to $H_N$, where all of its torsion points are defined over $P_\Phi$. The extension $H_N/K$ is unramified away from $N$ (also for $N=1$); the descended abelian variety has good reduction away from $N$.
+\end{lemma}
+\begin{proof}
+The same finite-isomorphism argument as in Lemma~\ref{wei} shows that all marked classes are fixed by $\gamma$ precisely when one isomorphism carries every torsion point to its $\gamma$-translate. By \eqref{CM} and the centralizer computation this implies $N_\Phi(t_f)\in D^\times$, where $t$ represents $\gamma$ on $K^{\ab}$. Conversely if the norm is diagonal $b$, its product with its conjugate is a positive rational scalar, namely $\Nm_{K/\Q}(t_f)$. Since $K$ is totally imaginary, reciprocity now fixes all roots of unity. Dividing $u_t$ by $b$ gives an isomorphism on integral Tate modules acting as $\gamma$, therefore a polarized isomorphism by the Weil pairings. In particular the kernel of abelianization fixes every class. This proves the asserted equality, including closedness of the fixing group, and the cyclotomic inclusion.
+
+The automorphism group of the unmarked object is $\mu(D)$: centralization gives a unit of $\OO_D$ and preservation of the polarization forces unit modulus at every conjugate. For $N\ge3$ an automorphism trivial on the marking is trivial (torsion-freeness of the principal congruence subgroup of level $N$). Thus the isomorphisms defining the field of moduli give a descent datum by uniqueness. It is continuous since everything is defined over some finite Galois extension and the maps over its absolute subgroup are identities. Polarized Galois descent gives the marked model. On this model the isomorphism realizing the action on all torsion for $\gamma$ fixing $P_\Phi$ must be the one for the marking at $N$, proving the torsion assertion.
+
+For $v\nmid N$, represent the image of an inertia element at $v$ by a unit idele supported at $v$. Its reflex norm is integral with integral inverse, and has component $1$ at every rational prime other than the residue characteristic. Thus \eqref{CM} gives an isomorphism carrying every prime-to-characteristic torsion point to its translate. It is polarized, as is seen on any one auxiliary Tate module using the unramified Weil pairings there. In particular inertia fixes the marked class. For $N\ge3$ uniqueness identifies this isomorphism with the descent isomorphism. Consequently all prime-to-characteristic torsion is unramified on the descended model; apply the Néron--Ogg--Shafarevich criterion \cite{ST}.
+\end{proof}
+
+\begin{proposition}\label{CMmodel}
+There is a proper $\Lambda$-scheme over $\OO_K$ of relative dimension $\#(G'\cdot\Phi)/2$ whose whole periodic field is $P_\Phi$.
+\end{proposition}
+\begin{proof}
+Over $U_N=\Spec\OO_K[1/N]$ for $N=3,5,15$ take the abelian scheme $\mathcal A_N$ of Lemma~\ref{marked} over $\OO_{H_N}[1/N]$. The latter ring is finite étale over $\OO_H[1/N]$. Consider the group $B_N$ of all semilinear isomorphisms of the unmarked object over $\Gal(H_N/H)$. There is an exact sequence
+\[
+  1\longrightarrow\mu(D)\longrightarrow B_N\longrightarrow\Gal(H_N/H)\longrightarrow1.
+\]
+Indeed a geometric isomorphism exists by the definition of $H$, and is defined over $H_N$ since all $N$-torsion on both sides is rational there and equality on it detects the isomorphism. All maps extend by the Néron property. No splitting of the sequence is needed.
+
+Take the geometric quotient by $B_N$, over $U_N$, and write $q$ for its quotient map. It carries a map to $\Spec\OO_H[1/N]$. It exists as a scheme since the abelian scheme is projective over a finite base and every finite orbit lies in an affine open. For constant finite groups we use finiteness of the quotient map and compatibility with flat base change \cite[Thm.~4.16]{Moo}. After the finite étale base extension to $H_N$ over $H$ it is $\mathcal A_N/\mu(D)$: the components are transitively permuted, with that stabilizer. The quotient is separated since the image of the diagonal under $q\times q$ is closed, and proper by finite surjectivity from a proper scheme. It is flat by torsion-freeness of invariants. On $U_{15}$ the marked models agree over $H_{15}$ by uniqueness at the lower levels and the Néron property. Their identifications modulo $\mu(D)$ are independent of any unmarked isomorphism, so agree with the descent data. They glue the two pieces over $U_3,U_5$ to a proper flat scheme $X$ on the whole base.
+
+For \emph{every} finite $v$ choose a uniformizer idele $t_v$ supported at $v$ and a lift $\gamma_v$ of $\rec_K(t_v)$ in the decomposition group. On the distinguished component over $H_N$, \eqref{CM} gives an isogeny $u_v$ to the conjugate by $\sigma=\gamma_v|_{H_N}$, since the norm preserves every integral Tate lattice. On torsion prime to the residue characteristic it acts as $\gamma_v$. It is defined over $H_N$: the torsion on the marked models is defined over an abelian extension of $K$, so the action on this dense set commutes with the absolute subgroup over $H_N$. It extends over the good base by the Néron property, even on a patch on which $v$ itself is omitted. Compose with the first projection from $A_N\times_{H_N,\sigma}H_N$ to obtain $f_v$. On the component indexed by an embedding $\tau$ the rule on prime-to-characteristic torsion is $f_v(\tau P)=\tau\gamma_v P=\gamma_v\tau P$ by abelianity. Thus for $b\in B_N$, on these points,
+\[
+       q f_v b=\gamma_v q b=\gamma_v q=q f_v .
+\]
+The two outside expressions agree as morphisms, first generically by density and then by flatness and separatedness. Apply the categorical quotient over $U_N$, since $f_v$ can move $H$. The same pointwise equality gives gluing and, on torsion prime to two characteristics, commutation.
+
+To check the fiber at $v$, use a patch with $v\nmid N$. The quotient has geometrically reduced special fiber: on invariant affines over the local base with uniformizer $\pi$, one has $R^{B_N}\cap\pi R=\pi R^{B_N}$ by torsion-freeness, so reduction embeds in the reduced special algebra before quotienting. The residue field is perfect. This argument makes no assertion of base change of invariants modulo a wild prime. Reduction of prime-to-characteristic torsion is dense on the special fiber of the abelian scheme and therefore on its quotient. The rule just proved reduces there to arithmetic $q_v$-power Frobenius by unramifiedness and specialization of prime-to-characteristic torsion. Equality holds as morphisms on the reduced geometric fiber, with the Frobenius on the right understood as the base change of the map over $k_v$.
+
+Quotient torsion has finite joint orbit: levels are preserved and at each level there are finitely many points. Conversely take a return power of an operator at one good prime on a marked component. It comes from an isogeny $a$. A repetition in the quotient forces $a^k(a^j-\zeta)P=0$ with $j>0$, $\zeta\in\mu(D)$. Here $a^j-\zeta$ is an isogeny: on the marked scheme the isogeny for $v$ also reduces to Frobenius by the same prime-to-characteristic argument before taking the quotient, so the differential of this difference reduces to that of $-\zeta$, which is invertible. Thus $P$ is torsion.
+
+Finally the quotient identifies exactly isomorphic labeled polarized objects with one point: the embeddings must agree on $H$, and a geometric isomorphism descends over $H_N$ by the level rigidity above. The module $A[n]$ is free of rank one over $\OO_D/n$ by local freeness of the CM lattice. If $\gamma$ fixes the class of a single generating point together with the object, its realizing isomorphism agrees with $\gamma$ on all $n$-torsion by $\OO_D$-linearity. Thus this quotient point has residue field exactly $H_n$, and the other points at that level contribute no larger field. Apply Lemmas~\ref{marked} and \ref{properfacts}.
+\end{proof}
+
+Disjoint unions now prove the realization direction of Theorem~\ref{exact}. In particular $P_K$ itself occurs: in the CM case use the two types of Lemma~\ref{wei}. Taking the smaller field fixed by the stabilizer of each type rather than the whole normal closure does not change the diagonal condition, by the intersection observation above.

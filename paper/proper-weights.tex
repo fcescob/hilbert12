@@ -1,0 +1,67 @@
+\section{Weights and actual lower fields}\label{weightsec}
+Call a geometric finite-orbit point $z$ an \emph{anchor} if it is in the smooth single-component locus of the generic fiber, and at some odd completely split good $p$ it is the ordinary fixed lift of a residue point as in \eqref{ordinary}. We work on its component $Y$ of dimension $d>0$. A return at $z$ preserves $Y$ and is dominant there, by finiteness. Its differential is invertible: otherwise its matrix in Lemma~\ref{chart} has a primitive integral kernel vector and kills infinitely many torsion points, contradicting finiteness. The return is thus étale at $z$.
+
+\begin{proposition}[Binary weights]\label{weights}
+In a common algebraic eigenframe for the good operators returning to $z$ the eigenvalues $\theta_j(\aaid)$ admit integer rows $n_j$ indexed by the embeddings $\Sigma$ of $K$. Write $N_j(x)=\prod_\tau\tau(x)^{n_{j\tau}}$. For a fixed $b'>0$ one has
+\begin{equation}\label{ratio}
+ \left(\frac{\theta_j(\aaid)}{\theta_j(\bbid)}\right)^{b'}
+       =N_j(\alpha)^{b'}\quad\text{if }\aaid/\bbid=(\alpha)
+\end{equation}
+for pairs of such returns supported outside a fixed finite set. Every row is either the all-ones vector or the pullback of a CM type on $C$. Each occurring CM type has orbit of size at most $2d$.
+\end{proposition}
+\begin{proof}
+Apply \eqref{rho} with $m$ killing the action on the finite saturation of $z$. The uniform comparison holds here just by properness: outside a fixed set $\psi_r^m$ fixes $z$ and is invertible on the first grid, hence permutes every grid. All points are integral, so Lemma~\ref{contract} compares these permutations to $m$-th powers of Frobenius, at every level. The proof of Proposition~\ref{character} makes the powered matrices simultaneously semisimple. Unpowered good returns are invertible with semisimple $m$-th powers, hence themselves semisimple. Choose one common eigenframe over a finite Galois field $D/\Q$ containing the normal closure of $K$, the center and component data. This is possible since the matrices commute and generate a finite-dimensional algebra. The eigenvalues in the representation $\rho_z$ are $\theta_j^m$ at returns, in the sense of equality on the corresponding Artin elements; for an ideal this follows by multiplication of the powered prime matrices.
+
+Index the embeddings using the chosen embedding of $D$ into $\C_p$, with $\id$ inducing the ordinary place. On inertia there the action on the grid is scalar cyclotomic since the chart and its inverse are unramified. Thus the coefficient of $\id$ in \eqref{additive} for the logarithm of each powered eigencharacter is $m$: on local units arithmetic reciprocity gives inverse cyclotomic action, and moving the local units to the other side of a principal idele changes the sign. Clear the rational denominators of the other coefficients and kill the roots of unity of $D$ as in Proposition~\ref{character}. This gives, initially,
+\[
+ \big(\theta_j(\aaid)/\theta_j(\bbid)\big)^{mb}
+      =\prod_\tau\tau(\alpha)^{a_{j\tau}},\qquad
+ a_{j,\id}=mb,
+\]
+with $a_{j\tau}$ integral and $b>0$. Put $n_{j\tau}=a_{j\tau}/(mb)$.
+
+\paragraph{Integrality.} Choose an arbitrarily large rational prime $t$ split completely in $D$, avoiding bad reduction, the exceptions for $z$ and the denominators of the eigenframe and its inverse in a smooth tangent lattice. Every $s\mid t$ fixes $z$ by Lemma~\ref{finite}. For $W\mid t$ on $D$, the map $\tau\mapsto\tau^{-1}W$ bijects $\Sigma$ with the primes of $K$ over $t$. Taking a generator of a class-number power of $s$ gives
+\begin{equation}\label{valweight}
+ v_W(\theta_j(s))=n_{j\tau}\quad(\tau^{-1}W=s),\qquad v_W(t)=1 .
+\end{equation}
+The differential is integral at $W$, so these are nonnegative integers. This proves \eqref{ratio} with $b'=mb$. For $r=W|_K$ all eigenvalues of $d\psi_r$ have valuation one. The integral eigenframe shows that $d\psi_r/t$ is invertible modulo $t$, furnishing an ordinary chart there. At such a split place $z$ is rational locally and fixed, so the first grid is $\mu_t^d$.
+
+\paragraph{Excluding a second power.} Write $P_s=\psi_s^{-1}(z)(\ol K)$, without restricting in advance to a residue disk. At a place over $s$ every one of these points specializes to $z$ by properness and special Frobenius. The chart there identifies the whole set with the first grid $\mu_t^d$. For any $\gamma\in G_K$ fixing $z$, its permutation on this set is induced by a good $\psi_u$ fixing $z$, by Lemma~\ref{finite} and Chebotarev on the finite saturation. In that chart the matrix modulo $t$ is conjugate over $\ol{\F}_t$ to a diagonal matrix with entries in $\F_t^\times$: the common algebraic eigenframe is integral invertible at this completely split place, as is the chart differential over the unramified completion, and the permutation is bijective. Its order therefore divides $t-1$.
+
+Now view the \emph{same} set $P_s$ at $W$ above $r$, where $s=\tau^{-1}W$. If $n_{j\tau}\ge2$, the matrix of $\psi_s$ in the $r$-chart has an eigenvalue in $t^2\Z_t$ by \eqref{valweight}. Scale a $\Q_t$-eigenvector to a primitive integral vector. Modulo $t^2$ it gives a point of exact order $t^2$ in the chart kernel, hence a member of $P_s$. At $r$ inertia fixes $z$ and acts cyclotomically on the chart. As $K_r=\Q_t$, some inertia element acts by $1+t$ on this second grid, with an orbit of length $t$ on that point. This contradicts the preceding exponent bound. Thus the rows are binary. They annihilate $E$ by \eqref{ratio} on units. By Lemma~\ref{lattice} and $n_{j,\id}=1$, a row is all ones or the pullback of a CM type.
+
+\paragraph{Multiplicity and dimension.} Let $G=\Gal(D/\Q)$ act on $\Sigma$ and let $B_j$ be the support of $n_j$. Fix a place $W$ over $t$ and index the primes $s_i=i^{-1}W$ by $i\in\Sigma$, writing $g_i$ for a lift of $i$ to $G$. For $\varnothing\ne A\subseteq\Sigma$ and $i\in A$ one has
+\begin{equation}\label{grids}
+ r(A):=\log_t\#\bigcap_{a\in A}P_{s_a}
+     =\#\{j:A\subseteq g_i B_j\}.
+\end{equation}
+Indeed use the first grid at $g_i^{-1}W$ over $s_i$. The intersection is exactly the common kernel there of the indicated reductions. In the simultaneous eigenframe the vanishing entries at $s_a$ are read at $g_i^{-1}a$ by \eqref{valweight}. Extension of the residue field preserves the kernel dimension. This proves the formula for every choice of lift. In particular $r(gA)=r(A)$, by using $gg_i$ at $gi$.
+
+For $B\ne\varnothing$ and $i\in B$, the multiplicity of $B$ among $g_i B_j$ is $\sum_{A\supseteq B}(-1)^{|A|-|B|}r(A)$ by inclusion-exclusion. It is independent of $i$ and constant on the orbit of $B$. For $B$ containing $\id$ it is its original multiplicity. Exactly half the members of a type orbit contain $\id$ (pair a type with its complement). Thus each occurring orbit contributes at least half its size to $d$. Pullback of supports from $C$ preserves orbit size. This proves the claim.
+\end{proof}
+
+\begin{lemma}[Diagonality rather than finite index]\label{diagonal}
+Suppose that, for every finite list of rational primes, there is an anchor periodic under every $\psi_r$ over the list, of dimension at most $d$. Suppose a fixed set of rows occurs for such anchors along an increasing exhaustion of the primes. Then the fields of \emph{each} of those rows lie in $K(X)$, where the norm row means $P_+$ and a half row means $P_\Phi$.
+\end{lemma}
+\begin{proof}
+Let $\gamma\in\Gamma_K$ fix $K(X)$, represented by an idele $u$. Choose distinct prime ideals $s_i$ in its successive cofinal narrow ray classes by Chebotarev, avoiding the supports of the moduli. With uniformizer ideles $\pi_i$ one may write
+\[
+  \pi_i u_f^{-1}=\alpha_i v_i,\qquad \alpha_i\in K^\times,
+       \qquad v_i\to1\text{ in }\wh{\OO}_K^\times.
+\]
+Indeed include the finite support of the valuations of $u_f$ and require the indicated unit congruences, with the signs dictated by $u_\infty$. Thus $\alpha_i\to u_f^{-1}$ locally at each fixed prime, and $(\alpha_i/\alpha_k)=s_i/s_k$. By Lemmas~\ref{finite} and \ref{properfacts}, $\psi_{s_i}$ eventually fixes every prescribed finite collection of finite-orbit points.
+
+Fix one of the anchors and one of its rows $n$. At every place $W$ of its coefficient field above a target prime, apply Corollary~\ref{jets} to a return power of $\psi_{W|_K}$ on the closure of the component. Increase the power for the residue extension. It is étale at the generic section by the anchor observation. The late $\psi_{s_i}$ preserve this component since they fix the anchor. All inverse points have finite joint orbit, so their eventual fixation implies the derivatives tend to the identity at every such $W$. In particular $\theta_j(s_i)\to1$ there.
+
+Fixing one sufficiently late $k$, \eqref{ratio} shows that $\theta_j(s_i)/N_j(\alpha_i)$ takes only finitely many values. On a subsequence it is constant, say $\beta$. Thus $N_j(u_f)_\ell=\beta$ diagonally in $D\otimes\Q_\ell$ for every rational target $\ell$. Already at one target, projection to $(D/D_0)\otimes\Q_\ell$ as a quotient of vector spaces forces $\beta\in D_0$, the common normal closure of $K$. Include a single common reference prime in the exhaustion. The reference equality fixes the same $\beta$ across all the anchors with this row, regardless of the coefficient fields or subsequences. Therefore $N_j(u_f)$ is globally diagonal. For a half row apply Lemma~\ref{marked}; for the norm row, diagonal finite norm means the cyclotomic character is a single sign at all primes, by reciprocity over $\Q$. This is precisely fixation of $P_+$.
+\end{proof}
+
+We give first a direct application that does not require the global dynamics in the next sections.
+\begin{corollary}[Real cyclotomic lower bound]\label{cyclower}
+For every proper $X$ with $\dim X_K>0$ one has $P_+\subseteq K(X)$. If $K$ has no CM subfield, Theorem~\ref{exact} follows already.
+\end{corollary}
+\begin{proof}
+On the finite set of geometric components of maximum dimension the ideal operators act as maps, by finiteness. A monoid element with minimal image size gives a nonempty image permuted by every operator, by commutation. Choose one component there. For any finite list of target primes take the product $g$ of powers of the $\psi_r$ above them, each power preserving this component. It is finite dominant there. Spread it out and choose a sufficiently large completely split auxiliary $p$ where the reduction is dominant on the geometrically integral component. Use a smooth ordinary affine open $U$ off the other components, defined over $\F_p$ by the splitting choice. The correspondence $\{(a,\bar g(a)):a,\bar g(a)\in U\}$ has dominant first projection and dominant quasi-finite second projection; it is irreducible of dimension $\dim U$. By the twisted Lang--Weil theorem \cite[Cor.~0.7]{SV} there is $a\in U(\ol{\F}_p)$ with $\bar g(a)=\Frob_p^n(a)$ for some $n$. The unique periodic lift $z$ of $a$ satisfies $gz=\psi_v^n z$ by commutation and uniqueness at $v\mid p$. Hence a power of $g$ fixes $z$ and each factor is periodic there, since they commute on its finite orbit. This is the required anchor.
+
+Along an exhaustion a fixed nonempty row set recurs, since the rows are binary on a fixed finite set. Apply Lemma~\ref{diagonal}; every resulting field contains $P_+$. Without a CM subfield Theorem~\ref{main} bounds the degree over $P_+$ since $[K\Q^{\ab}:P_+]\le2$. Any finite extension of $P_+$ inside $K^{\ab}$ is its compositum with a finite abelian extension of $K$, by choosing finitely many generators. Section~\ref{realization} gives the converse.
+\end{proof}

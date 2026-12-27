@@ -25,3 +25,7 @@ srcDir = "vendor"
 name = "Universal"
 roots = ["Universal", "OrbitField", "NormalFourier", "TorsionSeparation", "CircularDescent", "TwistedTorsion"]
 leanOptions = {warningAsError = true}
+
+[[lean_lib]]
+name = "Research"
+leanOptions = {warningAsError = true}

@@ -1,0 +1,339 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[textwidth=151mm,textheight=232mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{xcolor,fancyhdr,enumitem,needspace}
+\definecolor{ink}{RGB}{26,68,101}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Class fields at integer arguments: traces, gcds and Artin multipliers},pdfauthor={Francesco Baccetti}}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\scshape Class fields at integer arguments}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\setlength{\emergencystretch}{2em}\setlist{itemsep=2pt,topsep=4pt}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}\newcommand{\D}{\mathbb D}\newcommand{\OO}{\mathcal O}
+\newcommand{\ab}{\mathrm{ab}}\newcommand{\mm}{\mathfrak m}\newcommand{\pp}{\mathfrak p}\newcommand{\aaid}{\mathfrak a}
+\newcommand{\wh}{\widehat}\newcommand{\ol}{\overline}\newcommand{\ii}{\mathrm i}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\Cl}{Cl}\DeclareMathOperator{\Nm}{N}\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\disc}{disc}\DeclareMathOperator{\Art}{Art}\DeclareMathOperator{\lcm}{lcm}\DeclareMathOperator{\rad}{rad}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries Class fields at integer arguments:\\[3pt] traces, gcds and Artin multipliers\par}
+\vspace{5pt}{\large An analytic formulation of Hilbert's twelfth problem\par}
+\vspace{9pt}{\large Francesco Baccetti\par}
+{\itshape Research conducted with GPT-6.3 Astra\par}
+\vspace{4pt}{\small Private research draft, December 2026\par}
+\end{center}
+\begin{abstract}
+We construct a holomorphic function $Y(X,t)$, entire of exponential type $\pi$ in $t$, independent of the number field. For an embedded number field choose one primitive element $x$ before specifying any extension. Each finite abelian $L/K$ occurs as $K(Y(x,n))$ with positive natural density in the integers $n$, with a completely normal generator. There are simultaneous squarefree choices $n_L$ for which the normalized trace to $M$ is $Y(x,\gcd(n_L,n_M))$, even if $M$ is not contained in $L$. Artin translation and normalized trace on arbitrary finite sets of integer samples are both realized by multiplying arguments by one positive integer. The formulas use only a ground-field ray quotient, not generators of an auxiliary class field. They use a large interpolation scheme; efficiency and a canonical moduli interpretation are not asserted. A Lean proof accompanies the construction.
+\end{abstract}
+
+\section{The arithmetic of the arguments}
+Write $\D=\{X\in\C:|X|<1\}$. All fields are embedded in $\C$. For $z$ algebraic over $K$ and $M$ any intermediate field between $K$ and $\C$ write
+\[
+ P_M z=\frac{\Tr_{M(z)/M}z}{[M(z):M]} .
+\]
+For finite Galois $L/K$, say $z\in L$ is \emph{completely normal} if for every intermediate field $E$ the $\Gal(L/E)$-orbit of $z$ is an $E$-basis of $L$.
+
+\begin{theorem}\label{main}
+There is a single holomorphic function $Y:\D\times\C\to\C$ with $|Y(X,t)|\le 3e^{\pi|\Im t|}$. For each fixed $X\in\D$ no smaller exponent works with any constant. For every number field $K\subset\C$ one can choose $x\in K\cap\D$ with $K=\Q(x)$ so that, writing $y(n)=Y(x,n)$, the following hold.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item All $y(n)$, $n\in\N=\{0,1,\ldots\}$, are algebraic and abelian over $K$.
+\item Simultaneously for all finite abelian $L/K$ there are squarefree positive integers $n_L$ with $K(y(n_L))=L$ and $y(n_L)$ completely normal. For all such $L,M$,
+\begin{equation}\label{gcd}
+ \begin{aligned}
+ n_L\mid n_M&\iff L\subseteq M, & n_{L\cap M}&=\gcd(n_L,n_M),\\
+ P_M y(n_L)&=y(\gcd(n_L,n_M)).
+ \end{aligned}
+\end{equation}
+\item For any intermediate $M$, any $\sigma\in\Aut_K(\C)$ and any finite $A\subset\N$, there is a positive integer $b$ with
+\begin{equation}\label{mult}
+                   y(bn)=\sigma P_M y(n)\qquad(n\in A).
+\end{equation}
+In particular one multiplier suffices for the same Galois translation of any finite list of samples, without a trace.
+\item For a quotient $G$ of any signed ray group of $K$, let $L$ be its class field. One can prescribe integers $n(g)$ giving the conjugates $g y(n_L)$, and multipliers $b(u)$ satisfying
+\[
+ y(b(u)n(g))=y(n(ug)),\qquad
+ \Art(\aaid)y(n(g))=y(b([\aaid])n(g))
+\]
+for every ideal prime to the finite modulus. The prescription uses the quotient and arithmetic of $K$ before any special value is evaluated.
+\item For every subset $B\subseteq\C$ the integers $n>0$ with $y(n)\in B$ have a natural density. This density is invariant under $\Aut_K(\C)$ and is positive exactly when at least one sample belongs to $B$. In particular every finite abelian field occurs with positive density as the exact field of a completely normal sample.
+\end{enumerate}
+\end{theorem}
+
+Here $\Aut_K(\C)$ is the group of field automorphisms, with no continuity imposed. We use arithmetic Frobenius. The normalized identity for nested fields gives an ordinary trace system after dividing $y(n_L)$ by $[L:K]$. In particular the trace is a relation \emph{between} single values, not an operation needed to get a generator. The construction below also gives a faithful action by a fixed tuple of residues for all integers at once (Theorem~\ref{compact}). We do not claim one ordinary integer multiplier for an infinite list.
+
+\paragraph{Scope and priority.} Howe, Huffman, Kohlmeyer and Kruer \cite{HHKK} give exact signed ray generators, normal bases and an ideal-isogeny law, with a separate Lean development. We use their circular radical and signed transfer arguments through \cite{B}; this is a substantial arithmetic dependency. Henriksson \cite[Thms.~A--B]{H1} gives a single holomorphic function with exact completely normal values, even with strong assertions for absolute subfields. His other construction \cite[Thms.~C,E]{H2} gives exact fields using finite sums of coefficients and trace-compatible completely normal bases using linear combinations. Wang \cite{W} develops distributions on ideal lattices, and Tang \cite{T} gives entire functions with a periodic interpolation theorem. Trace-compatible bases as such are not a novelty claim; see also Lundström \cite{L}. These are comparisons of stated results, not certifications of the other drafts.
+
+Our object is the simultaneous arithmetic in \eqref{gcd} and \eqref{mult}, with raw samples, all extensions over the same base parameter, and no field-specific data in the defining series. The integers encode finite sets by congruences. This is interpolation of an explicit, field-independent family of radicals, not interpolation of a list of known class field generators. It does not give automorphy, Stark units or a canonical geometric source for the arguments.
+
+\paragraph{Why change the argument?} In \cite{B}, for every finite abelian $L/K$, every sufficiently large torsion order gives a field \emph{containing} $L$. Exact values for all targets cannot in general be obtained from those very same torsion arguments. For $K=\Q$, all but finitely many distinct torsion points already give fields containing $\ii$. They cannot realize the infinitely many different real quadratic fields exactly. The new function trades that eventual-containment property for arithmetic control of exact values.
+
+\section{The fixed family of radicals}
+Let $U_m=(\Z/m)^{\times}$, $[a]_m\in\{0,\ldots,m-1\}$, $\zeta_m=e^{2\pi\ii/m}$. For $k\ge2$ use the finite set $\mathcal B_k$ of all pairs $B=(m,P)$ with
+\begin{equation}\label{blocks}
+ 2\le m\le k,\quad 8^kP\in\Z[X,T],\quad
+ \deg_XP\le k,\quad\deg_TP<m,\quad\|P\|_1\le(100k^3)^{-1},
+\end{equation}
+where the norm is the sum of absolute coefficients. Include zero at each $m$. Put $M_k=\#\mathcal B_k$ and, for $a\in\Z/m$,
+\[
+ R_{B,a}(X)=\prod_{v\in U_m}\big(1+P(X,\zeta_m^v)\big)^{[av^{-1}]_m/m} .
+\]
+Use the logarithm about $1$ in every factor. A word $u$ at level $k$ consists of $e\in\{0,1\}$ and $k$ ordered pairs $(B_j,a_j)$ with $B_j=(m_j,P_j)\in\mathcal B_k$, $a_j\in\Z/m_j$. Write
+\[
+ w_u(X)=\ii^e\prod_{j=1}^k\frac{R_{B_j,a_j}(X)}{m_j M_k},\quad
+ d=4k!,\qquad u^a=(e,(B_j,a a_j)_{j=1}^k)\quad(a\in U_d).
+\]
+For $z\in\mu_d$ define the finite sum
+\begin{equation}\label{packet}
+                  V_u(X,z)=\sum_{a\in U_d}w_{u^a}(X) z^{[a]_d}.
+\end{equation}
+We call this sum a packet. Two features are essential: the whole orbit under $U_d$ is present, and no nonunit exponents are used.
+
+\begin{lemma}\label{cone}
+For every $X\in\D$ the weights at each level have total absolute value at most $3$, and $\ell(w_u(X))>0$ for $\ell(c)=\Re c+\Im c$. In particular $V_u(X,1)\ne0$ and $|V_u(X,z)|\le3d$.
+\end{lemma}
+\begin{proof}
+The sum of logarithms in a single $R$ has absolute value at most $2k/(100k^3)$. A product of $k$ factors lies within $1/20$ of $1$, so both it and its multiple by $\ii$ have positive $\ell$. The factors $1/(m_jM_k)$ give a probability distribution on each letter and there are two signs. This gives the bound and the assertions for the packet.
+\end{proof}
+
+Let $x\in K\cap\D$, $K=\Q(x)$. We require at most one real embedding $v$ with $|v(x)|\le1$. Such an $x$ exists by weak approximation: prescribe the distinguished archimedean value in the disk, the other archimedean places outside the closed disk, with nonreal values at complex places and pairwise disjoint neighborhoods of the individual embeddings. All conjugates are then distinct. The choice can also be found by enumeration with strict inequalities.
+
+\begin{lemma}[Arithmetic input]\label{input}
+Every word at level $k$ supplies a finite character $\phi_u:\Gal(\ol\Q/K)\to\mu_d$ satisfying
+\begin{equation}\label{orbit}
+       \sigma V_u(x,z)= V_u(x,z\phi_u(\sigma)).
+\end{equation}
+Every inflated character of every finite abelian extension $L/K$ occurs among the $\phi_u$. For a signed ray quotient it suffices to use all words of a single effectively bounded level.
+\end{lemma}
+\begin{proof}
+For $B=(m,P)$ set $r_v=(1+P(x,\zeta_m^v))^{1/m}$. If $\sigma$ acts on $\mu_m$ by $c$, write $\sigma r_v=\zeta_m^{e_{\sigma,v}}r_{cv}$ and put
+\[
+ j_B(\sigma)=\sum_{v\in U_m}(cv)^{-1}e_{\sigma,v}\pmod m,
+ \qquad \lambda_B(\sigma)=\zeta_m^{j_B(\sigma)}.
+\]
+Then $\sigma R_{B,a}=\lambda_B(\sigma)^{ca}R_{B,ca}$. Composition gives the character law and reindexing shows independence of the individual $m$-th root choices. With $\epsilon(\sigma)=\sigma(\ii)/\ii$ take $\phi_u=\epsilon^e\prod_j\lambda_{B_j}^{a_j}$. If $c$ now denotes the action on $\mu_d$, then $\sigma w_{u^a}=\phi_u(\sigma)^{ca}w_{u^{ca}}$, since $ca$ is odd. Reindexing \eqref{packet} proves \eqref{orbit}.
+
+The coverage assertion is the signed character coverage theorem of \cite[Sections 3--5 and the section on an a priori sufficient level]{B}, applied to exactly \eqref{blocks}. We recall what this input entails. A Kummer character over $K(\zeta_m)$ supplies a transfer by putting its radicand in one component of $K[T]/\Phi_m(T)$ and $1$ in the others. In the preceding formula the factor $(cv)^{-1}$ cancels the cyclotomic motion of the chosen lifts. The primary transfer theorem of \cite{HHKK} handles odd orders; at $2$ one needs the doubled order and a quadratic correction. The sign $\epsilon$ handles the one possible real place inside the disk. Multiplication by $m$-th powers in the cyclotomic algebra leaves the character unchanged. Small dyadic representatives of these classes are obtained by simultaneous approximation on the conjugate grid, moving prescribed negative real signs to high powers of $X$ at conjugates outside the disk. Padding with zero exponents gives one common level. The effective version in \cite{B} uses $K,x$, the finite modulus and the order of the quotient, not the unknown extension. These are imported proofs, not assumptions about a character oracle.
+\end{proof}
+
+\section{One entire function}
+Choose an exhaustive sequence $u_i$ of all words, $i\ge0$, with widths $d_i$. Choose distinct rational primes $p_i\equiv1\pmod{d_i}$ and injective homomorphisms $\eta_i:\mu_{d_i}\hookrightarrow\F_{p_i}^\times$. For a deterministic choice list levels in order, and within each level use lexicographic order on the sign, the orders, the integer coefficient arrays in increasing monomial indices and the exponents. Take the least eligible prime greater than both the preceding prime and $2^i$, and send $\zeta_{d_i}$ to the least positive residue of exact order $d_i$. One may prepend any prescribed finite list, as in Section~\ref{example}. Repeats of words are allowed. Only part (v) needs the additional condition $\sum_i 1/p_i<\infty$ ensured by this choice. No number field occurs in this choice.
+
+For $r\ge1$ put
+\[
+ D_r(t)=\frac1r\sum_{j=0}^{r-1}e^{2\pi\ii(j-\lfloor r/2\rfloor)t/r},
+ \qquad c_i=\frac{1}{2^{i+1}d_i^2},\quad r_i(z)=p_i[\eta_i(z)]_{p_i}.
+\]
+Define
+\begin{equation}\label{wave}
+ \boxed{\displaystyle Y(X,t)=\sum_{i\ge0} c_i\sum_{z\in\mu_{d_i}}
+              D_{p_i^2}(t-r_i(z)) V_{u_i}(X,z).}
+\end{equation}
+All these functions are holomorphic in $X\in\D$. Centering gives $|D_r(t)|\le e^{\pi|\Im t|}$. By Lemma~\ref{cone} the tail from $i=N$ onward is bounded by $3\cdot2^{-N}e^{\pi|\Im t|}$. This proves normal convergence, joint holomorphy and the asserted bound.
+
+For integer $n$, $D_r(n)$ is the indicator of $r\mid n$. Thus the $i$th term can survive only if $p_i$ divides $n$ exactly once, and then only if $n/p_i\bmod p_i$ is in the image of $\eta_i$. It contributes $c_i V_{u_i}(x,z)$ for the unique matching label $z$. At $0$ every term vanishes. At all other integers there are only finitely many contributing primes, and \eqref{orbit} shows that all resulting values are abelian: the kernel of each character fixes the corresponding algebraic packet. There is no interchange of an abstract Galois action with an infinite complex sum.
+
+\begin{proposition}[Sharp vertical bound]\label{sharp}
+For each $X\in\D$, each $B<\pi$ and each $A>0$, for every sufficiently large $y>0$ some $n\in\N$ satisfies $|Y(X,n+\ii y)|>A e^{By}$.
+\end{proposition}
+\begin{proof}
+In the $i$th summand of \eqref{wave} write $a_{ij}$ for the coefficient of the centered frequency $(j-\lfloor p_i^2/2\rfloor)/p_i^2$. The coefficients repeat as $j$ increases by $p_i$ because the shifts are multiples of $p_i$. Not all vanish: at the integer $r_i(1)$ this summand is nonzero by Lemma~\ref{cone}. Thus some $0\le j<p_i$ has nonzero coefficient. Since the primes are unbounded, the corresponding positive growth rates
+\[
+          R_{ij}=2\pi(\lfloor p_i^2/2\rfloor-j)/p_i^2
+\]
+approach $\pi$ along a subsequence. Fix one with $R_{ij}>B$. Its nonzero frequency modulo $1$ occurs just once, since different prime squares are coprime. On a finite prefix containing it, averaging over nonnegative integer translates through a full common period after multiplication by the inverse phase isolates the mode. Its absolute value is $|a_{ij}|e^{R_{ij}y}$. Let the prefix grow: the uniform tail bound on the line gives
+\[
+ |a_{ij}|e^{R_{ij}y}\le\sup_{n\ge0}|Y(X,n+\ii y)| .
+\]
+This proves the assertion. This is sharpness for the specified function, not an optimality claim over all interpolation problems.
+\end{proof}
+
+\section{The normal basis and its traces}
+Write $\phi_i=\phi_{u_i}$. For a finite abelian $L/K$ with group $G_L$, inflate every character of $G_L$ to the absolute group and take the \emph{first index} at which it occurs. Call the resulting set $S_L$. It has $[L:K]$ members by Lemma~\ref{input}. The first index depends only on the inflated character. Thus
+\[
+ S_L\cap S_M=S_{L\cap M},\qquad S_L\subseteq S_M\iff L\subseteq M.
+\]
+Indeed a character factors through both precisely when its cyclic field is in the intersection, and the characters of a finite abelian group separate points. Write $\chi_i$ for the character of $G_L$ at $i\in S_L$, and put
+\[
+         a_L(g)=\sum_{i\in S_L}c_i V_{u_i}(x,\chi_i(g)).
+\]
+Equation \eqref{orbit} gives $a_L(g)\in L$ and $a_L(g)=g a_L(1)$.
+
+\begin{proposition}\label{norm}
+The element $a_L(1)$ is completely normal and $K(a_L(g))=L$ for every $g$. For any finite abelian $L,M$ and any lift $\sigma$ one has
+\begin{equation}\label{trace}
+               P_M a_L(\sigma|_L)=a_{L\cap M}(\sigma|_{L\cap M}).
+\end{equation}
+\end{proposition}
+\begin{proof}
+In the expansion of $g\mapsto a_L(g)$ the terms are
+\[
+     c_i w_{u_i^a}(x)\, \chi_i(g)^{[a]_{d_i}},
+       \qquad i\in S_L,\quad a\in U_{d_i} .
+\]
+Every character occurs, by taking $a=1$. The sum of the coefficients at each character has strictly positive $\ell$ by Lemma~\ref{cone}. For any subgroup of $G_L$, every character extends to $G_L$ and the restricted coefficients are sums of the old coefficients, still in that half-plane. The group matrix of the conjugates over the fixed field is therefore nonsingular: its eigenvalues, after inverting one index, are the nonzero character resolvents. This gives a basis over every intermediate field and in particular exact generation.
+
+For \eqref{trace}, average over the image of the fixing subgroup of $M$ on $L$. A character is kept exactly when it is trivial there. Each exponent in a packet is a unit modulo $d_i$, so all its powers have the same kernel as $\chi_i$. Consequently each packet survives intact or disappears, and the surviving indices are precisely $S_L\cap S_M$. The same first representatives and the same weights occur on both sides. This proves \eqref{trace} without a field-dependent rescaling.
+\end{proof}
+
+\section{Integer arguments and gcds}
+For a finite set $S$ and labels $z_i\in\mu_{d_i}$, call a positive integer $n$ a mark if
+\[
+ n\equiv r_i(z_i)\pmod{p_i^2}\quad(i\in S),\qquad
+ p_i\mid n\Rightarrow p_i^2\mid n\quad(i\notin S).
+\]
+Then $y(n)=\sum_{i\in S}c_i V_{u_i}(x,z_i)$. A positive multiplier $b$ with $b\equiv\eta_i(w_i)\pmod{p_i}$ for $i\in S$ and $p_i\mid b\Rightarrow p_i^2\mid b$ for all $i$ carries every such mark to one with labels $w_i z_i$.
+
+Both constructions are elementary. Set $D_S=\prod_{i\in S}(p_i-1)$ and $p_S=\prod_{i\in S}p_i$. Given arbitrary nonzero residues at the selected primes, lift by the Chinese remainder theorem to a positive integer $a$. Then $a^{1+D_S}$ has those residues and no prime divisor of valuation one. This gives $b$. For $n$, multiply such a power by $p_S$, prescribing the residues $\eta_i(z_i)/(p_S/p_i)$ before the lift. The conventions include $S=\varnothing$.
+
+\begin{lemma}\label{squarefree}
+There exist simultaneous squarefree marks $N(S)$ with all labels $1$ for every finite $S\subset\N$, satisfying $\gcd(N(S),N(T))=N(S\cap T)$.
+\end{lemma}
+\begin{proof}
+Order the finite subsets by the integer $\sum_{i\in S}2^i$, so proper subsets always come first. Recursively choose distinct auxiliary primes $q_S\equiv3\pmod4$ in increasing order and put
+\begin{equation}\label{extra}
+ N(S)=p_S\prod_{T\subseteq S} q_T .
+\end{equation}
+At stage $S$, prescribe $q_S$ so that $N(S)/p_i\equiv1\pmod{p_i}$ for every $i\in S$. This is a reduced system of congruences: all the other factors are already specified and $p_i\equiv1\pmod4$. Dirichlet's theorem supplies such a prime larger than all the preceding ones; take the least. Thus the product is squarefree. The common prime factors of $N(S)$ and $N(T)$ are exactly those for $S\cap T$, proving the lemma.
+\end{proof}
+
+Take $n_L=N(S_L)$. Equality of two marks with labels $1$ identifies the supports by their valuations at the $p_i$. Thus Lemma~\ref{squarefree} and Proposition~\ref{norm} give \eqref{gcd}. For conjugates take the labels $\chi_i(g)$ and for translation the residues $\eta_i(\chi_i(u))$. One can take $n(1)=n_L$; any other mark of the same type gives the same value. In particular one need not build the recursive family \eqref{extra} to evaluate a single generator.
+
+\section{All samples at once}
+For any intermediate $M$ keep the index $i$ if $\phi_i$ is trivial on its fixing subgroup. This test is for \emph{every} packet, including repeats. For any label $z$ the normalized projection of $V_{u_i}(x,z)$ is itself for a kept index and zero otherwise. Indeed apply \eqref{orbit} and average over the finite image of the fixing subgroup in $\mu_{d_i}$. A nontrivial image kills every term in \eqref{packet} by orthogonality and the unit-exponent condition. This proof applies even when $M$ is not finite or Galois over $K$.
+
+To prove \eqref{mult}, let $S$ comprise all indices whose primes divide at least one nonzero input in $A$. At kept indices prescribe multiplier residues $\eta_i(\phi_i(\sigma))$. Use the multiplier construction above on this subset $S'$ of $S$, and multiply the result by
+\[
+                    \left(\prod_{i\in S\setminus S'}p_i\right)^{2D_{S'}} .
+\]
+This is one modulo all kept primes and kills the discarded indices. No new prime of valuation one appears. On a kept index the image subgroup and its complement in $\F_{p_i}^\times$ are both preserved by the rotation, so even originally inactive residue classes cause no problem. The zero sample stays zero. This proves (iii); for translation alone take $M=\C$.
+
+\begin{theorem}[A faithful multiplicative action]\label{compact}
+Let $\mathcal R=\prod_i\Z/p_i^2\Z$ with its product topology. For each fixed $x$, the integer samples extend continuously to $\widetilde y:\mathcal R\to\C$. For pairs $(M,g)$ with $M/K$ finite abelian and $g\in G_M$ there is an injective map $s$ into the multiplicative semigroup of $\mathcal R$ with
+\begin{align*}
+ \widetilde y(s(M,g)n)&=gP_M y(n) &&(n\in\N),\\
+ s(M,g)s(L,h)&=s(M\cap L,g|_{M\cap L}h|_{M\cap L}).
+\end{align*}
+This product corresponds to composition of the operators $gP_M$ on all of $K^{\ab}$.
+\end{theorem}
+\begin{proof}
+Use the $i$th summand of \eqref{wave} at any integer representative of the $i$th input coordinate. This is well-defined and locally constant. The sum converges uniformly by the same geometric bound, giving the continuous extension. The ordinary nonnegative integers are dense by the Chinese remainder theorem.
+
+For a kept index put $a_i=\eta_i(\phi_i(\sigma))$ with any lift $\sigma$ of $g$; otherwise put $a_i=0$. Define $s_i=[a_i]_{p_i}^{p_i}\bmod p_i^2$. This lift is multiplicative by the binomial theorem and reduces to $a_i$. A kept coordinate acts by the specified rotation at valuation one and a discarded one goes to zero. This proves the action on integer inputs without applying any field automorphism to an infinite complex sum. Factorization through an intersection is factorization through both fields, giving the product formula. Nonzero entries recover the support after restricting to first occurrences. These determine $M$, and the entries then distinguish its automorphisms by separation of characters. On any finite abelian field the conjugates from Proposition~\ref{norm} span the field, and \eqref{trace} proves the composition rule on that basis. Taking the union proves the assertion on $K^{\ab}$.
+\end{proof}
+
+\section{The distribution on the positive integers}\label{distribution}
+The integer arguments are not isolated exceptions. Assume $\sum_i p_i^{-1}<\infty$. Write $y_k$ for the prefix of \eqref{wave} with $0\le i<k$. For any subset $B\subseteq\C$, let $\delta_k(B)$ be the proportion of tuples in $\prod_{i<k}\Z/p_i^2\Z$ whose prefix value lies in $B$. The same proportion is the limiting frequency of $y_k(n)\in B$ on $1\le n\le N$, by the Chinese remainder theorem and periodicity.
+
+\begin{proposition}\label{law}
+The limiting frequency $\delta(B)$ of $y(n)\in B$ exists for every $B$ and satisfies
+\[
+       |\delta(B)-\delta_k(B)|\le \sum_{i\ge k}\frac1{p_i}.
+\]
+It is unchanged if $y(n)$ is replaced by $\sigma y(n)$ for any $\sigma\in\Aut_K(\C)$. For every $n_0\ge0$, $\delta(\{y(n_0)\})>0$.
+\end{proposition}
+\begin{proof}
+If the truncation changes a sample, some $p_i$ with $i\ge k$ divides its argument. At every cutoff $N$ the proportion of these exceptional positive integers is bounded by the stated tail, since each prime has at most $N/p_i$ multiples. The upper and lower limiting frequencies therefore differ by at most twice that tail for every $k$, giving existence and the estimate. On each finite window, multiplication at coordinate $i$ by a unit lifting $\eta_i(\phi_i(\sigma))$ permutes the tuples and realizes $\sigma$ on the algebraic prefix value. Thus the finite laws, and hence the limits, agree. The event $B$ is arbitrary; there is no boundary regularity hypothesis.
+
+Fix a sample at $n_0$ and choose $m$ large enough to include all its active indices and make the tail of reciprocal primes less than $1/2$. This includes the case $n_0=0$ with no active index. For $k\ge m$ prescribe the first $m$ coordinates to equal those of $n_0$, and require every remaining coordinate through $k-1$ to be a unit. The proportion giving that same value is at least
+\[
+    \prod_{i<m}p_i^{-2}\prod_{m\le i<k}(1-p_i^{-1})
+      \ \ge\ \frac12\prod_{i<m}p_i^{-2}>0 .
+\]
+Pass to the limit. Conversely an event containing no sample has zero frequency. This proves part (v) of Theorem~\ref{main}. It does not assert a useful lower bound on the efficiency of finding any particular field.
+\end{proof}
+
+\section{Reading the argument over the ground field}\label{ground}
+Specify $G$ as a quotient of $\Cl_\mm(K)$, with arbitrary real part of $\mm$. Put $h=|G|$. Enumerate the characters of $G$ as homomorphisms to $\mu_h$. For each word test whether its character is the inflation of a given $\chi$. We recall the finite row test to make the noncircularity explicit. The coverage bound of Lemma~\ref{input} permits stopping by the time all words of the certified level have appeared. Alternatively stop once all characters are found.
+
+For each tuple of blocks set $M=\lcm(4,k,m_1,\ldots,m_k)$. A good prime $\pp$ of norm $Q$ gives the quotient label $g$, $t=Q\bmod M$, and the shifts $j_l=j_{B_l}(\Art(\pp))$. For $B_l=(m,P)$ work in $(\OO_K/\pp)[T]/\Phi_m(T)$. With $a=Q^{-1}\bmod m$ one finds $j_l$ by comparison with the $m$ powers of $T$ in
+\begin{equation}\label{carry}
+ \prod_{v\in U_m}\big(1+P(x,T^v)\big)^{\lfloor Q[av^{-1}]_m/m\rfloor}=T^{j_l}.
+\end{equation}
+Indeed at $T=\zeta_m$ the left hand side before reduction is $R_{B_l,a}^Q/R_{B_l,Qa}$. Frobenius and the character formula give the answer. Reindexing proves it at all primitive roots, which remain distinct at a good prime. No matching of numerical approximations is involved.
+
+If $\chi(g)=\zeta_h^b$, write $D'=4k!h$. The remaining comparison is the integer congruence
+\begin{equation}\label{test}
+ \frac{D'}h b+\frac{D'}4 e\equiv
+ \frac{D'}4 te+\sum_{l=1}^k\frac{D'}{m_l}j_l[a_l]_{m_l}\pmod {D'} .
+\end{equation}
+It is just $\chi(g)=(\ii^t/\ii)^e\prod_l\zeta_{m_l}^{j_l a_l}$. Test the rows in the joint image, not independent distributions of the separate columns.
+
+To obtain this image take $D$ with $Dx$ integral and $H\ge\max(2,D,\max_\tau|\tau(Dx)|)$. With finite modulus $\mm_0$ use the auxiliary ground modulus with every real place and finite part
+\[
+  \mm_0(M)^2\rad\left((2DM\prod_l E_l)\right),\qquad
+ E_l=\prod_{v\in U_{m_l}}(8D)^k(1+P_l(x,\zeta_{m_l}^v)).
+\]
+As proved in \cite{B}, the joint image factors through this ray group: the shifts are unramified outside the displayed radical and local units of depth $2v_\pp(M)+1$ are $M$-th powers, while the cyclotomic coordinate factors by the norm and positivity. Generate that finite group by good primes, apply \eqref{carry} and take the subgroup generated by the rows. The sharper finite survey of \cite{B} allows degree-one primes of norm at most $(5A+2d_K+5)^2$, where $d_K=[K:\Q]$ and
+\[
+ A=\log(|\disc K|\Nm\mm_0)+d_K\big(\log(2D)+3\log M+k^2\log(2(8H)^k)\big).
+\]
+Only this acceleration uses the OpenAI critical-line theorem \cite{OAI}. It bounds prime norms per tuple, not the size of the tuple search or the marks. All ray groups used by the prescription are over $K$.
+
+Take the first passing index for each $\chi$. The resulting support and labels $\chi(g)$ are exactly those of Proposition~\ref{norm}, by the joint image test. The marks and multipliers above now prove (iv), including primes that are bad for individual radicals but coprime to the original modulus: use the quotient label rather than a bad reduction in \eqref{carry}. If desired the irreducible polynomial is $\prod_{g\in G}(Z-y(n(g)))$. This completes the proof of Theorem~\ref{main}.
+
+\section{A cubic at three integers}\label{example}
+Here is a completely specified prefix for the universal series. Use the first three words at $k=5$ with $e=0$, all blocks $(3,XT/16384)$, and all exponents zero except for the first, which is respectively $0,1,2$. Then $d_i=480$, $M_5=4060$. The latter count follows by counting integer arrays of norm at most $2$ in $6m$ coordinates, giving $1+2(6m)(6m+1)$ for each $2\le m\le5$. Use the data
+\[
+\begin{array}{c|r|r|r}
+ i&p_i&\eta_i(\zeta_{480})&\eta_i(\zeta_3)\\\hline
+ 0&3361&11&892\\1&4801&40&2340\\2&5281&171&1403
+\end{array}
+\]
+and the exhaustive rule of Section 3 on the tail, using only primes above $10^{23}$. The theorem applies to this same series for every embedded number field.
+
+Let $K=\Q(\sqrt3)$, $a=700002$, $e=37$, $p=a^2+e^2=490002801373$,
+\[
+ x=\frac{2\cdot16384 e}{a\sqrt3+e},\qquad u=a+e\sqrt3/3,\qquad
+ W_j=u(\zeta_3^j R_1+\zeta_3^{2j}R_2),
+\]
+where $R_1,R_2$ are the two nontrivial factors of the displayed block. Then $0<x<1$ and the other conjugate is less than $-1$. The three $W_j$ solve
+\[
+                       W^3-3pW-2ap=0.
+\]
+Indeed $u(1+x\zeta_3/16384)=a+\ii e$ and its conjugate has the opposite sign. Cubing the products gives the equation. As verified in \cite{B}, the splitting field $L$ is cyclic cubic over $K$ with conductor $(p)$ and has group $S_3$ over $\Q$, so it is not cyclotomic over $\Q$. The shifts of $(1-2\sqrt3)$ and $(1+2\sqrt3)$ are $1$ and $2$ respectively.
+
+Use the following marks (not necessarily the squarefree choices of \eqref{extra}):
+\[
+\begin{array}{c|r}
+ j&t_j\\\hline
+ 0&1663729357731964998436\\
+ 1&5018960515434499305308\\
+ 2&535706647453659975917
+\end{array}
+\qquad B=53603637838 .
+\]
+Directly $t_j/p_i\equiv\eta_i(\zeta_3^{ij})\pmod{p_i}$ and $B\equiv\eta_i(\zeta_3^i)\pmod{p_i}$ for $i=0,1,2$. No tail prime can divide a mark or $B$. The three characters are exactly the three first occurrences. There are $128$ units modulo $480$, equally split between the two nonzero classes modulo $3$. Substitution in \eqref{wave} gives
+\[
+ Y(x,t_j)=\frac{64+24W_j/u}{480^2(3\cdot4060)^5},\qquad
+ K(Y(x,t_j))=L,\qquad Y(x,Bt_j)=Y(x,t_{j+1\bmod3}).
+\]
+The constant $64$ comes from the zeroth packet; $24=64(1/4+1/8)$ from the other two. Thus one literal multiplier gives the arithmetic action on an entire noncyclotomic orbit.
+
+\section*{Proof and verification boundary}
+In the Lean namespace \texttt{TorsionFields.RayWave}, the statements \texttt{integer\_arguments} and \texttt{integer\_lattice} use only mathlib notions in their types. The former gives simultaneous conjugate arguments, the latter the gcd identity and trace multipliers. Both use the same formula, proved for every exhaustive code. The files \path{Research/Compact.lean} and \path{Research/Semigroup.lean} give the faithful residue action.
+
+The theorem \texttt{Code.signed\_samples} joins the finite ground survey, the prime estimate and reciprocity. The frequency results are \texttt{Code.distribution} and \texttt{Code.exact\_density}. The concrete computation is \texttt{Concrete.integer\_cubic}.
+
+The code proves existence and correctness; it is not an efficient executable implementation of the general ray group enumeration. The explicit lexicographic and least-prime conventions select one instance of the general construction. Run \texttt{sh verify.sh research} for the build and kernel replay over Lean and mathlib. This draft has not been peer reviewed.
+
+\begin{thebibliography}{9}
+\bibitem{B} F. Baccetti, \emph{Hilbert's twelfth problem: a solution to an analytic formulation}, companion manuscript, v1.0.1 (27 December 2026), \path{paper/hilbert12.pdf} and Lean sources, revision \texttt{2bd4e4f26a90}.
+\bibitem{HHKK} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic Frobenius for signed ray class fields}, 15 December 2026, Sections 3--4. \href{https://github.com/JENW1N/signed-ray-class-fields-lean}{Lean development}.
+\bibitem{H1} A. Henriksson, \href{https://doi.org/10.5281/zenodo.25321184}{One holomorphic function for all ray class fields}, preprint, 17 December 2026, Theorems A--B and Section 10.3.
+\bibitem{H2} A. Henriksson, \href{https://doi.org/10.5281/zenodo.25376237}{A universal power series for abelian extensions and their Artin actions}, preprint, 18 December 2026, Theorems A, C and E.
+\bibitem{L} P. Lundström, \href{https://arxiv.org/abs/2610.22247}{An infinite completely normal basis theorem}, October 2026.
+\bibitem{T} Q. Tang, \href{https://hexagonmath.org/2612.09271v2}{A proof of the special-value formulation of Hilbert's twelfth problem}, 27 December 2026, v2.
+\bibitem{W} H. Wang, \href{https://zenodo.org/records/25331221}{Toward a solution of Hilbert's twelfth problem: Holomorphic distributions, Prym periods and ray class fields}, December 2026.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/384.md}{The extended Riemann hypothesis for Dedekind zeta functions}, December 2026, Lean theorem \texttt{dedekindZeta\_criticalLine}.
+\end{thebibliography}
+\end{document}

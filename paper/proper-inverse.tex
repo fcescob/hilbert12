@@ -1,0 +1,71 @@
+\section{Inverse points at bad primes}\label{densitysec}
+We now assume properness. We use ``return'' for any ideal operator taking a specified point to itself. For a finite-orbit point, being periodic under one operator here means that a positive power returns, not merely that the orbit eventually cycles.
+
+\begin{lemma}\label{properfacts}
+Every $\psi_v$ is finite on the generic fiber, and finite over the local base at $v$. Every finite joint orbit is Deligne--Ribet periodic. At $v$ inertia fixes each $\psi_v$-periodic point, and arithmetic Frobenius acts on it as $\psi_v$.
+\end{lemma}
+\begin{proof}
+The non-quasi-finite locus of $\psi_v$ is closed and avoids the special fiber at $v$. Its image in the local base is closed by properness, hence empty. The map is proper, so is finite there. Take the reduced closure of the finite Galois saturation of a finite joint orbit. Each generic point extends over the integers of its residue field by properness. The finitely many resulting images cover the closure and have finite fibers. Thus this closure is proper quasi-finite, hence finite; schematic density gives stability and flatness. Apply the integral-model theorem \cite[Thm.~5.5]{BdS}. The last two assertions follow from Lemma~\ref{contract} by comparing reductions. They hold also for a proper model carrying just the lifts away from finitely many primes, at any prime where the lift is present.
+\end{proof}
+
+Here and below, when a geometric generic component $Y$ is preserved and dominated by a power $f=\psi_v^a$, we can work with its integral flat closure over a complete discrete valuation ring $O$ at a chosen prolongation of $v$. Take a finite field of definition first. We may increase $a$ so that $Q=q_v^a$ fixes the residue field $k$ of $O$. Then $f$ is finite on the closure and induces absolute $Q$-power Frobenius modulo the uniformizer $\pi$. The assertion follows by schematic density and restriction from the original finite map. It also holds for a preserved, dominated geometrically integral subvariety. A later extension of the residue field calls for increasing the power again.
+
+\begin{lemma}[Vertical degree]\label{vertical}
+Let $B$ be a Noetherian local domain containing $O$, with a finite injective local $O$-endomorphism $\varphi$ reducing to $Q$-power Frobenius modulo $\pi$. Assume $\pi$ is a nonunit and either $B$ is complete with residue field $k$, or $B$ is the local ring at a generic point of the special fiber of an integral finite-type flat model over $O$. In the first case
+\[
+ [\Frac B:\varphi(\Frac B)]=Q^{\dim B-1}.
+\]
+In the second the degree is $Q^s$, where $s$ is the dimension of that special component.
+\end{lemma}
+\begin{proof}
+In the first case choose a minimal prime $T$ over $\pi$ of maximal quotient dimension, so $\dim B/T=\dim B-1$. In the second take the maximal ideal for $T$. In either case it has height one, and is the only prime contracting to $T$ since Frobenius fixes the special spectrum pointwise. Hence localizing on the target gives a finite self-map of $D=B_T$.
+
+Put $e=[\Frac D:\varphi(\Frac D)]$. The finite torsion-free $D$-module $\varphi_*D$ contains $D^e$ with finite length cokernel $J$. Reducing modulo $\pi$ gives
+\[
+ \operatorname{length}_D\varphi_*(D/\pi)=e\operatorname{length}_D(D/\pi),
+\]
+since $J[\pi]$ and $J/\pi J$ have equal length. A composition series in the source computes the left side instead as $[\kappa(T):\kappa(T)^Q]\operatorname{length}_D(D/\pi)$. No regularity of $D$ or reducedness of $D/\pi$ has been assumed.
+
+In the finite-type case use a transcendence basis over the finite constant field. Monomial expansion gives degree $Q^s$ for the rational function field, and a finite extension preserves this degree by the tower law.
+
+For the first case there is a direct local calculation which does not even need completeness. In $B/T$ take a longest chain of primes from zero to the closed point, of length $s=\dim B/T$. At each adjacent pair $P\subsetneq P'$ localize the quotient by $P$ at $P'/P$. The induced $Q$-power Frobenius is finite, and its residue degree is the degree of Frobenius on $\kappa(P')$. Repeat the length comparison with any nonzero nonunit $a$ of this one-dimensional local domain. The source length is now that of the quotient by $a^Q$, namely $Q$ times the length for $a$, by the filtration by powers of $a$. Thus the Frobenius degree on $\kappa(P)$ is $Q$ times that on $\kappa(P')$. At the closed point the degree is one since the residue field is finite. Multiplication along the chain gives $Q^s$.
+\end{proof}
+
+In particular a finite dominant self-map of an integral proper flat model with this reduction has generic degree $Q^d$ in relative dimension $d$. Apply the second case at a generic point of the special fiber (whose unique preimage is itself), using the dimension formula over a DVR. We will apply this also to iterates on invariant subvarieties, after extending the base and increasing the power; the degree statement before taking an iterate follows by taking a positive root.
+
+\begin{proposition}[Formal inverse density]\label{inverse}
+Let $\mathcal Y/O$ be integral, flat and proper of finite type with geometrically integral generic fiber. Let $f$ be finite dominant and reduce to absolute $Q$-power Frobenius. Let $z$ be a fixed section, smooth on the \emph{generic} fiber, with $f$ étale there. Write $y$ for its reduction, $R=\wh{\OO}_{\mathcal Y,y}$ and $\mathfrak p=\ker(R\to O)$ for its section prime. Let $I$ be the intersection of the evaluation kernels of all geometric points of $f^{-n}z$, $n\ge0$, in $R$. Then
+\[
+                 I R_{\mathfrak p}=0.
+\]
+\end{proposition}
+\begin{proof}
+Write $A=\OO_{\mathcal Y,y}$ and $\mathfrak q=\ker(A\to O)$. There is just one point over $y$. Thus localization on the target and then completion give a finite injective endomorphism $\varphi$ of $R$, obtained by base change on the target. Indeed the finite semilocal source is local, and the two defining ideals for completion have the same radical. For $j\ge1$, $A/\mathfrak q^j$ is finite over $O$ by the filtration by powers of $\mathfrak q$, so is already complete. Consequently
+\[
+ R/\mathfrak p^j=A/\mathfrak q^j,\qquad
+ R_{\mathfrak p}/\mathfrak p^jR_{\mathfrak p}=(A/\mathfrak q^j)[1/\pi].
+\]
+The completion of $R_{\mathfrak p}$ is therefore the completed smooth generic local ring. In particular $R_{\mathfrak p}$ is a regular local domain; there is just one minimal prime $M$ of $R$ below $\mathfrak p$. We do not assume $R$ a domain.
+
+Write $u=\Spec\varphi$. The evaluation primes in question are exactly $S=\bigcup_{n\ge0}u^{-n}(\mathfrak p)$. Indeed properness gives integral points, all specializing to $y$ by radiciality and the fixed section. Conversely if $u^n(P)=\mathfrak p$, the local domain $R/P$ is finite over $O$ via $\varphi^n$. Embed its fraction field into an algebraic closure of $\Frac O$. Integrality gives a continuous evaluation into the valuation ring; its restriction to $A$ is a point over $z$ for $f^n$. This proves the assertion. The set $S$ is invariant in both directions.
+
+We detail a component argument because replacing the model by its normalization at a bad prime need not preserve its Frobenius congruence. Put $Z=\ol S=V(I)$. We have $u(Z)\subseteq Z$. If $P$ is a component prime of $Z$ and $P'$ is any prime over it, the finite surjection $V(P')\to V(P)$ sends each nonempty open to a set containing a nonempty open: its closed complement has closed image missing the generic point, by incomparability. The density of $S\cap V(P)$ in that component and backward invariance give $V(P')\subseteq Z$. Moreover any component prime below $P'$ contracts to $P$ by minimality, and equals $P'$ by incomparability. Every component has at least one preimage, so finiteness of the set of components shows there is exactly one and they are permuted. The same holds for the minimal primes of $R$ by lying over and incomparability. Take a common iterate fixing both finite sets, replacing $Q$ accordingly. This does not change $S$, since $z$ is fixed. Each of these primes is now its own unique preimage in the entire spectrum.
+
+Choose a component prime $P$ of $Z$ below $\mathfrak p$, so $M\subseteq P$. The induced finite map $R_P\to R_P$ is étale at the closed point by generization from $\mathfrak p$, and hence finite étale everywhere. It is finite free over the local target. Its fibers over $P$ and $M$ are both single fields by the uniqueness just proved. Comparing their ranks and applying Lemma~\ref{vertical} to $R/P$ and $R/M$ gives
+\[
+ Q^{\dim R/P-1}=[\kappa(P):\varphi\kappa(P)]
+   =[\kappa(M):\varphi\kappa(M)]=Q^{\dim R/M-1}.
+\]
+Both domains contain $O$ because both primes lie under the section. Thus $P=M$, and $I R_{\mathfrak p}\subseteq M R_{\mathfrak p}=0$.
+\end{proof}
+
+\begin{corollary}[Two directions of comparison]\label{jets}
+Suppose integral maps $u_i$ preserve the model and eventually fix $z$. If they eventually fix each inverse point separately, their generic jets of every fixed order at $z$ tend to those of the identity over $\Frac O$. Conversely, if the generic jets tend to the identity and $R$ is a domain, the $u_i$ tend to the identity on every integral point of this residue disk. In particular an eventually constant image there must be the point itself.
+\end{corollary}
+\begin{proof}
+For the first assertion the ideals of evaluations through level $n$ decrease to $I$. Compactness of $R$ (finite residue field) puts one of them inside $I+\mathfrak m_R^N$ for each $N$. The differences $u_i^*a-a$ eventually lie in that ideal for all $a$. The image of $I$ on each finite $O$-module $R/\mathfrak p^j$ is torsion by the proposition, and the maximal-adic and $\pi$-adic topologies there agree. This gives convergence after inverting $\pi$.
+
+Conversely for any $a\in R$, every cluster point of $u_i^*a-a$ maps to zero on all generic jets. Krull intersection in $R_{\mathfrak p}$ and injectivity of $R\to R_{\mathfrak p}$ force that cluster point to be zero. Compactness gives convergence, and evaluation at any point in the disk is continuous. In this direction only the jet comparison and injectivity are used, not étaleness of $f$. At a good prime a normal model has this domain property after finite base extension when its geometric fibers are normal and integral: use flatness over a regular base, normality of the fibers and excellence for completion.
+\end{proof}
+
+All inverse points used with a number field model are algebraic over the number field, since the generic fibers of the maps are finite. They have finite joint orbit whenever $z$ does: every translate lies in the inverse image of the finite orbit of $z$ by the same finite map. In particular the first half of Corollary~\ref{jets} applies even at bad places to operators approximating a Galois element fixing the whole periodic field. The second half will only be used on good normal models.

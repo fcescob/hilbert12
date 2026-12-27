@@ -4,13 +4,14 @@ import Lean.Replay
 /-! Read compiled proof terms, without calling tactics from the development.
 Walk the raw dependency graph (including opaque bodies and inductive families)
 rather than relying on cached axiom reports. Then submit the project and the
-non-mathlib proof dependencies to a fresh kernel. Run after `lake build Universal`.
+non-mathlib proof dependencies to a fresh kernel. `sh verify.sh research`
+adds the integer-value theorems and the separate geometry lemmas.
 -/
 open Lean
 
 private def project (m : Name) : Bool :=
   [`Universal, `OrbitField, `NormalFourier, `TorsionSeparation, `TwistedTorsion,
-    `CircularDescent].any (·.isPrefixOf m)
+    `CircularDescent, `Research].any (·.isPrefixOf m)
 
 private def proofClosure (src : Kernel.Environment) (roots : Array Name) :
     IO (Std.HashSet Name × NameSet) := do
@@ -35,9 +36,12 @@ private def proofClosure (src : Kernel.Environment) (roots : Array Name) :
       for dep in i.all do unless seen.contains dep do stack := stack.push dep
   return (seen, axioms)
 
-def main : IO Unit := do
+def main (args : List String) : IO Unit := do
+  unless args.isEmpty || args == ["research"] do
+    throw <| IO.userError "expected no arguments or 'research'"
+  let research := args == ["research"]
   initSearchPath (← findSysroot)
-  let src ← importModules #[{module := `Universal}] {}
+  let src ← importModules #[{module := if research then `Research else `Universal}] {}
   let base ← importModules #[{module := `Mathlib}, {module := `Lean}] {}
   let mut roots := #[]
   let mut modules := 0
@@ -55,8 +59,29 @@ def main : IO Unit := do
              `TorsionFields.rational_arguments,
              `TorsionFields.Ground.short_plan, `TorsionFields.Five.example_verified] do
     unless roots.contains n do throw <| IO.userError s!"missing root theorem: {n}"
-  let (core, _) ← proofClosure src.toKernelEnv
-    #[`TorsionFields.hilbert12_generation, `TorsionFields.rational_arguments]
+  if research then
+    for n in #[`TorsionFields.RayWave.integer_arguments,
+               `TorsionFields.RayWave.integer_lattice,
+               `TorsionFields.RayWave.Code.signed_samples,
+               `TorsionFields.RayWave.Code.simultaneous_trace,
+               `TorsionFields.RayWave.Code.onResidues_action,
+               `TorsionFields.RayWave.Code.distribution,
+               `TorsionFields.RayWave.Code.exact_density,
+               `TorsionFields.RayWave.Concrete.integer_cubic,
+               `TorsionFields.Rigidity.InverseSpectrum.frobenius_inverse_density,
+               `TorsionFields.Rigidity.ProperRealization.realization,
+               `TorsionFields.Rigidity.PrimeGrid.Split.padic_valuation,
+               `TorsionFields.Rigidity.CM.GridCounts.type_orbit_ncard_le,
+               `TorsionFields.RayWave.Code.groundReciprocity,
+               `TorsionFields.RayWave.Code.trace_intersection,
+               `TorsionFields.Rigidity.Boundary.cofinite_rigidity,
+               `TorsionFields.Rigidity.GridCount.torsion_nonzero] do
+      unless roots.contains n do throw <| IO.userError s!"missing research theorem: {n}"
+  let mut generation := #[`TorsionFields.hilbert12_generation, `TorsionFields.rational_arguments]
+  if research then
+    generation := generation ++ #[`TorsionFields.RayWave.integer_arguments,
+      `TorsionFields.RayWave.integer_lattice, `TorsionFields.RayWave.Code.groundReciprocity]
+  let (core, _) ← proofClosure src.toKernelEnv generation
   for n in core do
     if let some i := src.getModuleIdxFor? n then
       let m := src.header.moduleNames[i.toNat]!
@@ -65,6 +90,9 @@ def main : IO Unit := do
   let (mainProof, _) ← proofClosure src.toKernelEnv #[`TorsionFields.manuscript]
   let critical := `OAI.NumberTheory.ExtendedRiemannHypothesis.dedekindZeta_criticalLine
   unless mainProof.contains critical do throw <| IO.userError "missing critical-line proof"
+  if research then
+    let (survey, _) ← proofClosure src.toKernelEnv #[`TorsionFields.RayWave.Code.signed_samples]
+    unless survey.contains critical do throw <| IO.userError "missing integer survey acceleration"
   IO.println "Generation is independent of the analytic acceleration; the manuscript includes it."
   let (used, axs) ← proofClosure src.toKernelEnv roots
   IO.println s!"{roots.size} logical declarations in {modules} project modules; {compilerOnly} compiler-only recursors"

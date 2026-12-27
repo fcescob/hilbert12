@@ -22,10 +22,23 @@ name = "TauCeti"
 srcDir = "vendor"
 
 [[lean_lib]]
+name = "Lib"
+srcDir = "vendor"
+moreLeanArgs = ["--tstack=400000"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000}
+
+[[lean_lib]]
+name = "New"
+srcDir = "vendor"
+moreLeanArgs = ["--tstack=400000"]
+leanOptions = {autoImplicit = false, relaxedAutoImplicit = false, maxSynthPendingDepth = 3, maxHeartbeats = 4000000}
+
+[[lean_lib]]
 name = "Universal"
 roots = ["Universal", "OrbitField", "NormalFourier", "TorsionSeparation", "CircularDescent", "TwistedTorsion"]
 leanOptions = {warningAsError = true}
 
 [[lean_lib]]
 name = "Research"
+moreLeanArgs = ["--tstack=400000"]
 leanOptions = {warningAsError = true}

@@ -1,19 +1,25 @@
 import Research.Geometry.BranchMassChart
+import Research.Geometry.CMGoodModel
 import Research.Geometry.CMReflexDiagonal
-import Research.Geometry.Cancellation
+import Research.Geometry.ConductorTuple
 import Research.Geometry.CoprimeLifting
-import Research.Geometry.DiagonalFromUnitsRatios
 import Research.Geometry.Dimension
+import Research.Geometry.DiskEvaluation
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
-import Research.Geometry.LocalAction
+import Research.Geometry.LinearizedJets
 import Research.Geometry.PolynomialMass
 import Research.Geometry.ProperGraphSections
 import Research.Geometry.Purity
-import Research.Geometry.SchemeJets
+import Research.Geometry.RankRayUnit
+import Research.Geometry.SemisimpleFamilyContinuity
 import Research.Geometry.SmoothCompletionJets
+import Research.Geometry.SplitValuations
+import Research.Geometry.TangentDiskLimit
+import Research.Geometry.TowerControl
 import Research.Geometry.Terminal
 import Research.Geometry.Transient
+import Research.Geometry.WildFrobenius
 
 /-! Scheme-theoretic results for the exact periodic-field problem. The target
 `ExactProperFields` uses all local regular functions and arbitrary proper flat
@@ -55,6 +61,10 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms Model.Cancels.finiteOver_iff
 #print axioms realizes_of_classified_no_cm
 #print axioms CMReflex.mem_diagonal_iff
+#print axioms CMModel.exists_good_model
+#print axioms CMModel.Wild.frobeniusAt_descEnd
+#print axioms RankTest.ray_character_monomial
+#print axioms Model.agree_on_finite_tower
 #print axioms integral_test
 #print axioms exponential_threshold
 end TorsionFields.Geometry

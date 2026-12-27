@@ -1,22 +1,13 @@
-import Research.Geometry.BlockTest
 import Research.Geometry.BranchMassChart
-import Research.Geometry.CMRealization
 import Research.Geometry.ChartTangentIntegral
-import Research.Geometry.ComponentPowers
-import Research.Geometry.Dimension
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
-import Research.Geometry.FiniteOrbitDenseTangent
-import Research.Geometry.InverseJetSchemePoints
-import Research.Geometry.JetIntegration
+import Research.Geometry.ExactProper
 import Research.Geometry.PolynomialMass
 import Research.Geometry.ProperGraphSections
-import Research.Geometry.RecurringRow
 import Research.Geometry.SmoothCompletionJets
-import Research.Geometry.TangentDimension
-import Research.Geometry.TowerEigenbasis
 
-/-! Scheme-theoretic results for the exact periodic-field problem. The target
+/-! The exact proper-field classification and sharp dimension theorem.
 `ExactProperFields` uses all local regular functions and arbitrary proper flat
 models, with no smoothness hypothesis on the model or its fibers. -/
 namespace TorsionFields.Geometry
@@ -83,4 +74,10 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms Classified.realizes
 #print axioms integral_test
 #print axioms exponential_threshold
+#print axioms Model.controlled_of_surjective
+#print axioms Model.finiteOver_stable
+#print axioms Model.classified
+#print axioms exact_proper_fields
+#print axioms realizes_all_iff_contains
+#print axioms geometric_exponential_threshold
 end TorsionFields.Geometry

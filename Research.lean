@@ -22,10 +22,10 @@ import Research.Orbifold
 import Research.TowerLifting
 import Research.Geometry
 
-/-! The two analytic statements below are end-to-end theorems. The geometry
-development includes proper periodicity, the classification in dimension
-zero, integral line models and the arithmetic lattice and dimension theorems.
-`Geometry.ExactProperFields` states the global classification problem. -/
+/-! The integer-sampling theorems and the geometric classification are
+independent results. See `Geometry.exact_proper_fields` for whole periodic
+fields, `Geometry.geometric_criterion` for containment without properness,
+and `Geometry.sharp_cm_dimension` for the sharp dimension bound. -/
 noncomputable section
 namespace TorsionFields
 open IntermediateField Hilbert12

@@ -132,6 +132,21 @@ def main (args : List String) : IO Unit := do
                `TorsionFields.Geometry.KernelResidue.eventually_pairs,
                `TorsionFields.Geometry.Model.universal_kernel,
                `TorsionFields.Geometry.Model.finiteField_finiteOver_allRows,
+               `TorsionFields.Geometry.UnitSpectrum.unitTorus_iff,
+               `TorsionFields.Geometry.geometric_criterion,
+               `TorsionFields.Geometry.realizes_comparison_extension,
+               `TorsionFields.Geometry.Model.missing_cyclic_layers,
+               `TorsionFields.Geometry.unbounded_exponent,
+               `TorsionFields.Geometry.maximal_abelian_iff_rank_zero,
+               `TorsionFields.Geometry.Wei.comparison_formula,
+               `TorsionFields.Geometry.Wei.field_eq_adjacent,
+               `TorsionFields.Geometry.Wei.not_geometric_real_abelian,
+               `TorsionFields.Geometry.comparison_dimension_iff,
+               `TorsionFields.Geometry.comparison_contains_iff,
+               `TorsionFields.Geometry.sharp_cm_dimension,
+               `TorsionFields.Geometry.HalfRow.exists_marked_tower,
+               `TorsionFields.Geometry.CMModel.HasFormula.fixes_level_iff_unique,
+               `TorsionFields.Geometry.Dyadic.open_counterexample,
                `TorsionFields.Geometry.integral_test,
                `TorsionFields.Geometry.exponential_threshold,
                `TorsionFields.Rigidity.InverseSpectrum.frobenius_inverse_density,
@@ -159,7 +174,19 @@ def main (args : List String) : IO Unit := do
   if research then
     let (survey, _) ← proofClosure src.toKernelEnv #[`TorsionFields.RayWave.Code.signed_samples]
     unless survey.contains critical do throw <| IO.userError "missing integer survey acceleration"
-  IO.println "Generation is independent of the analytic acceleration; the manuscript includes it."
+    let (geo, geoAxioms) ← proofClosure src.toKernelEnv #[
+      `TorsionFields.Geometry.exact_proper_fields, `TorsionFields.Geometry.geometric_criterion,
+      `TorsionFields.Geometry.sharp_cm_dimension, `TorsionFields.Geometry.Model.missing_cyclic_layers,
+      `TorsionFields.Geometry.Wei.not_geometric_real_abelian]
+    -- The CM comparison uses the effective degree-one prime bound. This is
+    -- a proved input, distinct from either theorem about analytic generators.
+    for n in #[critical, `TorsionFields.Geometry.ray_generate_prime_norm_le] do
+      unless geo.contains n do throw <| IO.userError s!"missing geometric prime input: {n}"
+    for n in #[`TorsionFields.hilbert12_generation, `TorsionFields.RayWave.integer_arguments] do
+      if geo.contains n then throw <| IO.userError s!"geometric classification unexpectedly uses {n}"
+    IO.println s!"Geometric theorem closure: {geo.size} declarations; axioms: {geoAxioms.toList}"
+    IO.println "Geometry uses the critical-line proof for degree-one primes, not the analytic generators."
+  IO.println "Analytic generation is independent of the prime bound; the manuscript includes it."
   let (used, axs) ← proofClosure src.toKernelEnv roots
   IO.println s!"{roots.size} logical declarations in {modules} project modules; {compilerOnly} compiler-only recursors"
   IO.println s!"Raw transitive closure: {used.size} declarations; axioms: {axs.toList}"

@@ -1,17 +1,19 @@
+import Research.Geometry.ArithmeticDimension
 import Research.Geometry.BranchMassChart
+import Research.Geometry.CMMarkingLevels
 import Research.Geometry.ChartTangentIntegral
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
-import Research.Geometry.ExactProper
-import Research.Geometry.OpenContainment
+import Research.Geometry.DyadicExample
 import Research.Geometry.PolynomialMass
 import Research.Geometry.ProperGraphSections
 import Research.Geometry.SmoothCompletionJets
+import Research.Geometry.UnitSpectrum
 
-/-! The exact proper-field classification and sharp dimension theorem.
-`ExactProperFields` uses all local regular functions and arbitrary proper flat
-models, with no smoothness hypothesis on the model or its fibers. The bound
-for fields of finite-orbit points also holds without properness. -/
+/-! Exact proper fields, geometric containment, and the sharp CM dimension
+threshold. `exact_proper_fields` uses all local regular functions and arbitrary
+proper flat models. `geometric_criterion` allows all separated finite-type flat
+models, and `maximal_abelian_iff_rank_zero` treats the full abelian closure. -/
 namespace TorsionFields.Geometry
 open AlgebraicGeometry IntermediateField
 
@@ -87,4 +89,17 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms KernelResidue.eventually_pairs
 #print axioms Model.universal_kernel
 #print axioms Model.finiteField_finiteOver_allRows
+#print axioms UnitSpectrum.unitTorus_iff
+#print axioms geometric_criterion
+#print axioms realizes_comparison_extension
+#print axioms Model.missing_cyclic_layers
+#print axioms maximal_abelian_iff_rank_zero
+#print axioms Wei.comparison_formula
+#print axioms Wei.field_eq_adjacent
+#print axioms Wei.not_geometric_real_abelian
+#print axioms comparison_dimension_iff
+#print axioms sharp_cm_dimension
+#print axioms HalfRow.exists_marked_tower
+#print axioms CMModel.HasFormula.fixes_level_iff_unique
+#print axioms Dyadic.open_counterexample
 end TorsionFields.Geometry

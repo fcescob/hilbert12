@@ -68,7 +68,7 @@ variable {G : Type} [CommGroup G]
 
 /-- Over the normal closure the different local coordinates of a monomial are
 exactly the cyclic characters of all the translated weights. -/
-private theorem tensor_character_iff (j : D →ₐ[ℚ] A) (c : G →* Aˣ) (hc : Function.Injective c)
+theorem tensor_character_iff (j : D →ₐ[ℚ] A) (c : G →* Aˣ) (hc : Function.Injective c)
     (s : Emb K → K →ₐ[ℚ] D) (hs : ∀ τ, D.val.comp (s τ) = τ)
     (a : Emb K → G) (x : (A ⊗[ℚ] K)ˣ) (hx : ∀ τ, evalUnit (j.comp (s τ)) x = c (a τ))
     (n : Emb K → ℤ) :

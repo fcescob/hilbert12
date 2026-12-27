@@ -1,0 +1,501 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[textwidth=151mm,textheight=232mm,headheight=15pt,headsep=6mm,footskip=11mm]{geometry}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{26,68,101}
+\usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={One holomorphic function for abelian extensions},
+  pdfauthor={Francesco Baccetti},
+  pdfsubject={Torsion specializations, arithmetic continuation and exact ray projections}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape Abelian extensions}
+\renewcommand{\sectionmark}[1]{\markboth{#1}{}}
+\fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\parindent}{1.25em}
+\clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
+\raggedbottom
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}\newcommand{\Z}{\mathbb Z}\newcommand{\C}{\mathbb C}\newcommand{\R}{\mathbb R}
+\newcommand{\Oa}{\mathcal O}\newcommand{\FF}{\mathcal F}\newcommand{\DD}{\mathbb D}
+\newcommand{\GG}{\mathcal G}\newcommand{\PP}{\mathcal P}\newcommand{\mm}{\mathfrak m}\newcommand{\pp}{\mathfrak p}\newcommand{\aaid}{\mathfrak a}\newcommand{\ff}{\mathfrak f}
+\newcommand{\ab}{\mathrm{ab}}\newcommand{\NT}{\mathrm{N}}\newcommand{\id}{\mathrm{id}}\newcommand{\one}{\mathbf 1}
+\DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\Art}{Art}\DeclareMathOperator{\Cl}{Cl}\DeclareMathOperator{\disc}{disc}
+\DeclareMathOperator{\cor}{cor}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\CT}{CT}\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\av}{av}
+\newcommand{\proofrev}{v1.0.0}
+\newcommand{\src}[2]{\href{https://github.com/fcescob/hilbert12/blob/\proofrev/#1.lean}{\texttt{#2}}}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+  {\LARGE\bfseries One holomorphic function for abelian extensions\par}
+  \vspace{4pt}
+  {\large Torsion specializations, arithmetic continuation and exact ray projections\par}
+  \vspace{9pt}
+  {\large Francesco Baccetti\par}
+  {\itshape Research conducted with GPT-6.3 Astra\par}
+  \vspace{4pt}
+  {\small December 2026\par}
+\end{center}
+\begin{abstract}
+We give a function $F(X,q)$ on $|X|<1$, $q\ne0$, defined without a number field or a list of extensions. Fix a number field $K\subset\C$ and a primitive element $x$ in the unit disk with at most one real conjugate in the closed disk. All $F(x,\zeta)$ at roots of unity belong to $K^{\ab}$. Given a finite abelian $L/K$, for \emph{every} root of unity of sufficiently large order the field $K(F(x,\zeta))$ contains $L$. In fact the normalized trace to $L$ is completely normal. We give an effective bound, a smaller finite averaging prescription, and a reciprocity law by powering and analytic continuation. For arbitrary $x$ we compute exactly the loss at the real places.
+
+The arithmetic input is the circular radical and transfer method of Howe, Huffman, Kohlmeyer and Kruer. The new steps use a field-independent dyadic grid, a signed approximation argument and a uniform bound for the interaction between cyclotomic motion and character projection. A separate small-prime estimate compares two ordinary Dedekind zeta functions using OpenAI's formal critical-line theorem. The generation result does not use this estimate. A Lean development accompanies the paper.
+\end{abstract}
+
+\section{The question and the result}
+
+Hilbert's twelfth problem \cite{Hilbert} asks for functions playing the role of the exponential and elliptic modular functions in the construction of abelian extensions. We use the following precise interpretation: prescribe a complex analytic function and arithmetic arguments without supplying extension generators, prove algebraicity and generation, and compute the Artin action and exact fields from ground arithmetic. No automorphy, finite-type algebraic dynamics, or formula for special values of $L$-functions is built into this interpretation.
+
+Fix an embedding into $\C$, and work in $\overline{\Q}\subset\C$. Write $\mu_\infty$ for all roots of unity, $\zeta_m=\exp(2\pi i/m)$, $\DD=\{|X|<1\}$. Write $\GG_K=\Gal(K^{\ab}/K)$, with arithmetic Frobenius. For $x\in\DD\cap\overline{\Q}$ put $K=\Q(x)$ and
+\[
+ S_x=\{v:K\hookrightarrow\R: |v(x)|\le1\},\qquad
+ D_x=\langle c_v c_{v'}:v,v'\in S_x\rangle\ \subset\GG_K,
+\]
+where $c_v$ is complex conjugation at $v$ in the abelian quotient. This finite group is trivial for $|S_x|\le1$. For a finite abelian $L/K$ and $y\in K^{\ab}$ use the notation
+\begin{equation}\label{proj}
+ P_L y=\frac{\Tr_{L(y)/L}y}{[L(y):L]}.
+\end{equation}
+This notation is for the proof. Section~\ref{sec:compute} computes the result without first constructing $L$ or $L(y)$. Completely normal means normal over every intermediate field, including $K$.
+
+\begin{theorem}\label{main}
+The single function $F$ of \eqref{function} below has the following properties.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item It is holomorphic on $\DD\times\C^\times$, transcendental in $q$, and the specialization by a fixed path of a germ with rational Taylor coefficients. For every $x$ as above,
+\begin{equation}\label{equality}
+ K\big(F(x,q):q\in\mu_\infty\big)=(K^{\ab})^{D_x}.
+\end{equation}
+\item For any finite $K\subseteq L\subseteq(K^{\ab})^{D_x}$, there is an effective $N$ such that for \emph{every} $q\in\mu_\infty$ of order $n\ge N$,
+\[
+ L\subseteq K(F(x,q)),\qquad P_L F(x,q)\text{ is completely normal for }L/K.
+\]
+For the principal argument $q=\zeta_n$ the exact field is given by \eqref{exactfield} at every $n\ge2$. The same identity holds for all primitive arguments once $n\ge(6[K:\Q])^{28}$. There is also a finite prescription at smaller levels using the mean over primitive arguments of one order.
+\item The Galois action on a special value is a power map on $q$ and monodromy of the same analytic germ. For an abelian quotient of any signed ray group, contained as in \textup{(ii)}, the prescription supplies values $V_g$ indexed by that quotient with
+\[
+ K(V_g)=L,\qquad \Art(\aaid)V_g=V_{[\aaid]g} \quad ((\aaid,\mm_0)=1).
+\]
+Here $\mm_0$ is the finite part. For a smaller target quotient, primes need not be good for the auxiliary expressions to use this formula.
+\end{enumerate}
+\end{theorem}
+
+Every embedded number field admits such an $x$ with $|S_x|\le1$. By weak approximation choose the designated value in $\DD$ and all other archimedean places outside the closed disk. Choose nonreal values at complex places and pairwise disjoint neighborhoods for the individual embeddings (conjugate neighborhoods for each complex pair). The resulting element has $[K:\Q]$ distinct conjugates. One can enumerate a rational basis with rational coefficients until these strict conditions hold. Thus for each $K$ one may fix $x$ once, and use the \emph{one-variable entire, periodic} function $z\mapsto F(x,\exp(2\pi i z))$ at rational $z$. Even an arbitrary infinite sequence of distinct roots of unity gives the field in \eqref{equality}.
+
+\paragraph{Scope and prior work.} The signed-ray preprint \cite{HHKK} gives a different, field-dependent theta construction with normal bases at marked division points. We use its inverse-residue exponent, carry formula, and transfer argument, including the two separate corrections at 2; we include proofs to make the dependencies explicit. We do not use its theta realization or its main theorem. Our cyclotomic products are reminiscent of Habiro expansions \cite{Habiro}; no integrality in a Habiro ring is asserted. The coefficients below average a very large grid of polynomials. This is a genuine cost and a possible objection to \emph{naturality}. There is no search for which inputs define class fields in the analytic definition; every input is used. Nor is the prescription an interpolation of a table of previously chosen class-field generators. Compare the computational distinction in \cite{CS}. We make no claim to a proof of Stark's conjectures, a geometric $\Lambda$-scheme, or the characterization of a preferred modular function.
+
+\section{A universal analytic formula}\label{sec:formula}
+
+Write $U_m=(\Z/m)^\times$, $[t]_m\in\{0,\ldots,m-1\}$ for a residue representative, and $\|P\|_1$ for the sum of absolute coefficients. At integer $k\ge2$ take the finite set
+\begin{equation}\label{grid}
+ \PP_k=\left\{(m,P):
+ \begin{aligned}
+ &2\le m\le k,\quad 8^kP\in\Z[X,T],\\
+ &\deg_XP\le k,\quad\deg_TP<m,\quad \|P\|_1\le (100k^3)^{-1}
+ \end{aligned}\right\}.
+\end{equation}
+Include the zero polynomial at each $m$. Let $M_k=|\PP_k|$. Define for $a\in\Z/m$
+\begin{align}
+ R_{m,P,a}(X,w)&=\prod_{v\in U_m}\big(1+wP(X,\zeta_m^v)\big)^{[av^{-1}]_m/m},\label{atom}\\
+ C_{m,P}(X,w)&=\frac1m\sum_{a\bmod m} R_{m,P,a}(X,w),\notag\\
+ B_k(X,w)&=(1+\sqrt{1-2w})\left(\frac1{M_k}\sum_{(m,P)\in\PP_k}C_{m,P}(X,w)\right)^k.\label{Bk}
+\end{align}
+All powers start at 1 at $w=0$. Continue from 0 to 1 via $-i$ and $1-i$ on straight segments, so the square root ends at $i$. Use the initial domain $|w|<2$ cut along $1/2+i[0,\infty)$. Put
+\begin{equation}\label{function}
+\begin{split}
+ W_k(q)&=\prod_{j=1}^{k-1}(1-q^j)(1-q^{-j}),\qquad d_k=\frac1{(2k^2)!},\\
+ \FF(X,q,w)&=2+q+\sum_{k=2}^\infty d_k W_k(q) B_k(X,w),\qquad F(X,q)=\FF(X,q,1).
+\end{split}
+\end{equation}
+In particular nothing in \eqref{grid}--\eqref{function} depends on $K$, an enumeration of number fields, a prime test or a modulus.
+
+\begin{lemma}\label{analytic}
+The series is normally convergent on the indicated domain. At $(X,q,w)=(0,1,0)$ its Taylor coefficients are rational and can be found by finite rational operations. At a root of unity of order $n$, terms with $k>n$ vanish, and $W_k(q)>0$ for $2\le k\le n$.
+\end{lemma}
+\begin{proof}
+On $|X|<1$, $|P(X,\zeta_m^v)|\le1/(100k^3)$. Since $|\log(1+t)|\le2|t|$ for $|t|\le1/2$, the logarithm in \eqref{atom} has absolute value at most $1/(25k^2)$ for $|w|<2$, and at most $1/(50k^2)$ at 1. This bounds $B_k$ uniformly. On any compact annulus $W_k$ has growth $\exp(O(k^2))$, absorbed by the factorial. The product at a root of unity is $\prod_{j<k,\ j\ge1}|1-q^j|^2$. At $q=1$ the vanishing order is $2(k-1)$, so only finitely many levels enter a Taylor coefficient. In a formal binomial expansion at $w=0$, acting on $\zeta_m$ by $v\mapsto cv$ takes the term indexed by $a$ to that indexed by $ca$. The sum is rational coefficientwise. Cyclotomic reduction, or sums of powers of primitive roots, compute the coefficients.
+\end{proof}
+
+At $w=1$ every product of $k$ of the $R$'s from level $k$ has log of modulus and argument controlled together: it is $e^u$ with $|u|\le1/(50k)$. In particular $|e^u-1|<1/20$. With $\ell(z)=\Re z+\Im z$,
+\begin{equation}\label{cone}
+ \ell(e^u)>1/2,\qquad \ell(i e^u)>1/2,\qquad |B_k(X,1)|>1.
+\end{equation}
+Indeed $B_k/(1+i)$ is a convex mean of these $e^u$. The absolute sum of all the terms of $B_k$ after expanding the $k$-th power, both choices $1,i$, and all the means, is less than 3.
+
+For fixed $X$, $F$ is not algebraic over $\C(q)$. The highest power of $q$ in $W_k$ has degree $k(k-1)/2$ with coefficient $(-1)^{k-1}$. In the series its contribution to that Laurent coefficient has modulus $>d_k$, whereas all higher levels contribute at most $3\sum_{l>k}4^{l-1}d_l<d_k$. For example $d_{j+1}/d_j\le16^{-j-1}$ for $j\ge2$ by the factorial product. Thus infinitely many positive Laurent coefficients are nonzero. A single-valued algebraic function holomorphic on $\C^\times$ has at worst poles at 0 and infinity, by the polynomial root bound, and is a Laurent polynomial.
+
+\section{The arithmetic of an individual factor}\label{sec:factor}
+
+In this section abbreviate $R_a=R_{m,P,a}(x,1)$, $b_v=1+P(x,\zeta_m^v)$, $r_v=b_v^{1/m}$ with the indicated logs. Then $R_a=\prod_v r_v^{[av^{-1}]_m}$. The following is the primitive-order version of the circular construction of \cite[Sections 3.4--4.1]{HHKK}.
+
+\begin{lemma}\label{character}
+There is a character $\lambda=\lambda_{m,P}:\Gal(\overline{\Q}/K)\to\mu_m$ independent of the choices of the $r_v$, such that if $\sigma\zeta_m=\zeta_m^c$, then
+\begin{equation}\label{gal}
+ \sigma R_a=\lambda(\sigma)^{ca} R_{ca},\qquad
+ \sigma C_{m,P}(x,1)=\frac1m\sum_{a\bmod m}\lambda(\sigma)^a R_a.
+\end{equation}
+All these numbers lie in $K^{\ab}$. Multiplying $(b_v)_v$ by the $m$-th power of any unit of $K[T]/\Phi_m(T)$ does not change $\lambda$, where $\Phi_m$ is the cyclotomic polynomial.
+\end{lemma}
+\begin{proof}
+Write $\sigma r_v=\zeta_m^{e_{\sigma,v}}r_{cv}$. The ratio in the first identity is the $a$-th power of $\zeta_m^{\sum_v e_{\sigma,v}v^{-1}}$, so set
+\[
+ j(\sigma)=\sum_v (cv)^{-1}e_{\sigma,v}\pmod m,\qquad \lambda(\sigma)=\zeta_m^{j(\sigma)}.
+\]
+Composition of the first identity shows $\lambda(\sigma\tau)=\lambda(\sigma)\lambda(\tau)$, since $c_\sigma c_\tau$ is a unit. The exponents from replacing $r_v$ by $\zeta_m^{t_v} r_v$ cancel by reindexing. Multiplying $r_v$ by an equivariant tuple leaves the $e_{\sigma,v}$ unchanged. Reindex to obtain the second identity. The kernel of the pair of finite characters $(c,\lambda)$ fixes every $R_a$.
+\end{proof}
+
+The lemma also applies to an arbitrary unit of $K[T]/\Phi_m$, without size conditions, if any individual roots $r_v$ are used consistently. For $m>2$, $\lambda(c_v)=1$ at every real place. Indeed complex conjugation there acts without fixed points on the primitive indices, so roots can be paired by conjugation. For $m=2$, $\lambda$ is the quadratic character of $1+P(x,-1)$, whose radicand is positive at every $v\in S_x$. Both $i$ and $q\in\mu_\infty$ transform by the same complex conjugation at every real place. This proves the inclusion from left to right in \eqref{equality}.
+
+\paragraph{Which characters can a factor supply?} Let $E_m=K(\zeta_m)$ and $\Delta_m=\Gal(E_m/K)\subset U_m$. Identify $1/m\,\Z/\Z$ with $\mu_m$ by $\zeta_m$, using \emph{trivial} action on the values of ordinary characters. For any character $\psi$ of exponent dividing $m$ over $E_m$, the character $\cor_{E_m/K}\psi$ is supplied by some unit of $K[T]/\Phi_m$. In fact choose $r^m=u\in E_m^\times$ with $h(r)/r=\psi(h)$ over $E_m$ by Kummer theory. Give the component at $\zeta_m$ value $u$, and all other field components value 1. At $v\in\Delta_m$ take $r_v=s_v r$ for lifts $s_v$ of $v$, and elsewhere take 1. For $\sigma$ of multiplier $c$,
+\[
+ \sigma r_v/r_{cv}=\psi(s_{cv}^{-1}\sigma s_v)^{cv}\quad(v\in\Delta_m).
+\]
+In $j(\sigma)$ the multiplier $cv$ cancels. This is precisely the transfer product. This calculation concerns field components, not a choice of a particular prime above any rational prime.
+
+\section{Transfer, including the dyadic exception}\label{sec:transfer}
+
+We give the finite-support argument behind \cite[(30)--(34)]{HHKK} because merely restricting a character to $K(\zeta_m)$ and transferring back could lose a factor dividing $[K(\zeta_m):K]$.
+
+For a finite set $S$ containing infinity, let $C_F(S)$ be the id\`ele class group of $F$ modulo local units away from the places above $S$. Let $X_b(F,S)$ be its continuous character group killed by $b$ (additive notation). The quotient by $b$-th powers is finite: the connected archimedean part is divisible and sufficiently deep local units at each remaining finite place are $b$-th powers. Use global class field theory with arithmetic reciprocity \cite{Milne}.
+
+\begin{lemma}[Transfer]\label{transfer}
+Let $m=p^a>2$, $E=K(\zeta_m)$ and $\Delta=\Gal(E/K)$. Include all places over $p$ in $S$. Suppose that the primes over $S$ generate the ordinary class groups of $E$ and of $E^C$ for every cyclic subgroup $C\subseteq\Delta$. Then
+\begin{align*}
+ X_m(K,S)&=\cor X_m(E,S) && (p\ne2),\\
+ X_{m/2}(K,S)&\subseteq \cor X_m(E,S)+X_2(K,S) &&(p=2).
+\end{align*}
+\end{lemma}
+\begin{proof}
+Corestriction corresponds to precomposition with extension of id\`eles $j:C_K(S)\to C_E(S)$, by the transfer compatibility of reciprocity (or by decomposing the Frobenius permutation into cycles at good primes). By finite character duality it suffices to prove
+\begin{align*}
+ j(A)\in C_E(S)^m &\Longrightarrow A\in C_K(S)^m &&(p\ne2),\\
+ j(A)\in C_E(S)^m,\ A\in C_K(S)^2 &\Longrightarrow A\in C_K(S)^{m/2} &&(p=2).
+\end{align*}
+Indeed use $j$ modulo $m$ and, at 2, the extra coordinate modulo squares. A character trivial on the kernel extends from the image to the finite target with values in $\Q/\Z$; the target exponent bounds its order.
+
+We record two facts. For a cyclic subgroup generated by $b\in U_m$ of order $t$, acting on $\mu_m$ naturally, in additive coordinates
+\begin{equation}\label{norm}
+ \ker(1+b+\cdots+b^{t-1})=(b-1)\Z/m
+\end{equation}
+except for $p=2$, $b=-1$. This holds for the trivial group, or if $b-1$ is a unit. For odd $p$ with $p\mid b-1$, or $p=2$ with $b\equiv1\pmod4$, let $s=v_p(b-1)<a$. Then $t=p^{a-s}$ and the sum has valuation $a-s$ by lifting the exponent. If $b\equiv-1\pmod4$ but $b\ne-1\bmod 2^a$, then $s=v_2(b+1)<a$, $t=2^{a-s}$ and the sum has valuation $a-1$. These give \eqref{norm}. Thus cyclic 1-cocycles are coboundaries in these cases; also the norm maps onto the invariants by counting.
+
+Second, every cyclic subgroup $C$ of nontrivial prime-power order is contained in some decomposition group at a place over $S$. Otherwise all the decomposition groups of $E/E^C$ there lie in the unique maximal subgroup $C'$ of $C$. Then $E^{C'}/E^C$ is unramified off $S$ and split over $S$, contrary to the class group hypothesis. We use repeatedly that such an abelian extension must be trivial.
+
+Represent $j(A)=\lambda_0Y^m U$, where $\lambda_0\in E^\times$, $Y$ is an id\`ele, $U$ is 1 over $S$ and a unit elsewhere. In the dyadic case take $A$ to be a square id\`ele. For $\sigma\in\Delta$, $\sigma\lambda_0/\lambda_0$ is an $m$-th power locally over $S$ and has valuations divisible by $m$ elsewhere. Its Kummer extension is split over $S$ and unramified elsewhere, hence trivial. The group
+\[
+ \{(\sigma,z):z\in E^\times,\ z^m=\sigma\lambda_0/\lambda_0\},
+ \qquad(\sigma,z)(\tau,t)=(\sigma\tau,z\sigma(t))
+\]
+extends $\Delta$ by $\mu_m$. It splits over each decomposition group over $S$: the local roots $Y_w/\sigma(Y_w)$ form a cocycle and belong to $E$ inside $E_w$ since any one global root differs by an element of $\mu_m$.
+
+For odd $p$, $\Delta$ is cyclic and the power of a generator lift at its order is invariant, so the norm surjectivity just proved corrects the lift to have that order. At 2 all cyclic subgroups split by the decomposition assertion. A noncyclic $\Delta$ is $\langle c\rangle\times\langle b\rangle$, $c=-1$ and $b\equiv1\pmod4$, by projection to the cyclic positive factor of $U_m$. Take lifts $C,B$ of the indicated orders. Write $CBC^{-1}=\xi B$. Raising to the order of $b$ gives norm 1 for $\xi$. By \eqref{norm} write $\xi=t^{b-1}$ with $t\in\mu_m$. Replacing $C$ by $tC$ makes the lifts commute and preserves $C^2=1$. Thus there is a section in every case. Hilbert 90 now gives $\lambda_0=\beta\gamma^m$, $\beta\in K^\times$, $\gamma\in E^\times$. For $w\mid v$ over $S$ we have
+\begin{equation}\label{local}
+ A_v/\beta=y_w^m,\qquad y_w=\gamma Y_w.
+\end{equation}
+Off $S$ the valuations of $A_v/\beta$ are divisible by $m$ because $E/K$ is unramified there. For each cyclic decomposition group satisfying \eqref{norm}, the cocycle $\sigma(y_w)/y_w$ can be killed by a root of unity. This proves the odd case.
+
+At 2, $\beta$ is a square in $E$: this is true locally over $S$ by \eqref{local}, and valuations are even elsewhere, so use the class group condition on $E$. The sign on $\sqrt\beta$ is a character of $\Delta$. Each $\sigma\ne1,-1$ is in some decomposition group over $S$. Correcting $y_w$ to be fixed by $\sigma$ using \eqref{norm}, we find that its $m/2$-th power and the local ground square root of $A_v$ give a square root of $\beta$ fixed by $\sigma$. Thus the sign vanishes there. If both $-1$ and $b\ne\pm1$ are present, use $b,-b$ to kill the sign at $-1$ too. If $\Delta=\langle-1\rangle$ and the sign is nontrivial, $u=1+\zeta_m^{-1}$ has $c(u)/u=\zeta_m$, so $u^m\in K$ and $u^{m/2}$ changes sign. Replace $\beta$ by $\beta u^m$ and $y_w$ by $y_w/u$; off $S$ the valuations remain multiples of $m$ by unramifiedness. We may therefore take $\beta$ square in $K$.
+
+For a remaining decomposition group $\langle c\rangle\times B_+$ with $B_+$ positive cyclic, possibly trivial, multiply $y_w$ by a root of unity to make it fixed by $B_+$. Its $m/2$-th power is in $K_v$ since $A_v/\beta$ is square there. Hence $y_w c(y_w)\in K_v$ and $(y_w c(y_w))^{m/2}=A_v/\beta$. This includes real places. Off $S$ one only needs the valuations. This proves the second implication.
+\end{proof}
+
+It follows that each finite character $\chi$ of $K$ is a product of transfers from $E_m$ for odd primary orders $m$, one from $E_{2^{a+1}}$ for a dyadic part of order $2^a\ge4$, and a possible quadratic character over $K$. One can enlarge $S$ to meet all the hypotheses. Only the quadratic character can contribute a sign at a real place.
+
+\section{A grid independent of the number field}\label{sec:grid}
+
+The grid must be small in \emph{coefficient norm}, not just at the specified embedding. For quadratic characters a negative value at another real embedding cannot be moved close to 1 by multiplication by a square. The extra degree in $X$ is what resolves this.
+
+\begin{lemma}[Small representatives]\label{small}
+Fix $x$, $m\ge2$, and $U\in(K[T]/\Phi_m)^\times$. When $m=2$, assume $U$ is positive at all $v\in S_x$. For every sufficiently large $k$ there is $(m,P)\in\PP_k$ with $1+P(x,T)\in U\,(K[T]/\Phi_m)^{\times m}$.
+\end{lemma}
+\begin{proof}
+Write $d=[K:\Q]$, take a positive integer $D$ such that $\theta=Dx$ is integral and let $\mathcal R=\Z[\theta,T]/\Phi_m$. Clear denominators of $U$ by multiplying by the $m$-th power of an integer. In the real scalar extension of this order choose $v$ with $Uv^m=1$ in every complex factor, and $Uv^2=\operatorname{sgn} U$ in real factors. Real factors occur only for $m=2$. In the basis $\theta^i T^j$, $i<d$, $j<\varphi(m)$, round $v$ to $v_k\in2^{-\lfloor3k/m\rfloor}\mathcal R$. At all embeddings, $U v_k^m$ differs from its designated value by $O(2^{-\lfloor3k/m\rfloor})$, with constants fixed here. In particular $v_k$ is eventually a unit of the rational algebra. Reducing in the basis and replacing $\theta$ by $DX$ expresses $Uv_k^m-1$ as $Q_k(x,T)$ with $Q_k\in8^{-k}\Z[X,T]$ of bidegrees $<d,<\varphi(m)$.
+
+At the full grid of conjugates $x_i$ of $x$ and primitive $m$-th roots, the resulting polynomial is close to 0 except where the sign is negative. Inverse interpolation on this fixed grid is bounded. Thus $\|Q_k-L\|_1=O(2^{-\lfloor3k/m\rfloor})$, where $L=0$ except for $m=2$, in which case $L=-2\sum_{i\in I} L_i$ with $I$ the negative real positions and $L_i$ the Lagrange polynomials of the $x_i$. For these positions $|x_i|>1$. Set $t=k-d+1$ and replace $L$ by
+\[
+ L^\sharp=-2X^t\sum_{i\in I}x_i^{-t} L_i(X).
+\]
+This polynomial has the same values at every $x_i$ and exponentially small coefficient norm. The difference $L^\sharp-L=fJ$ is divisible in $\R[X]$ by the primitive integral minimal polynomial $f$ of $x$. Round $J$ coefficientwise to $J_k\in8^{-k}\Z[X]$, introducing error at most $(k+1)\|f\|_1 8^{-k}$ after multiplication by $f$. Then $P=Q_k+fJ_k$ has the required value and degrees and eventually $\|P\|_1\le1/(100k^3)$. When $I$ is empty use $P=Q_k$.
+\end{proof}
+
+For brevity put $B_k=B_k(x,1)$. Expand its orbit in characters of $\GG_K$, with finite support for each $k$:
+\begin{equation}\label{fourier}
+ \sigma B_k=\sum_\lambda b_{k,\lambda}\lambda(\sigma).
+\end{equation}
+By \eqref{gal} the literal terms have characters $\epsilon^e\prod_{j=1}^k\lambda_{m_j,P_j}^{a_j}$ with $e\in\{0,1\}$, $\epsilon$ the character of $i$, and coefficients
+\[
+ \frac{i^e\prod_{j=1}^k R_{m_j,P_j,a_j}}{M_k^k\prod_{j=1}^k m_j}.
+\]
+By \eqref{cone} the absolute sum is less than 3. No terms sharing a character cancel. In particular
+\begin{equation}\label{lower}
+ b_{k,\lambda}\ne0\quad\Longrightarrow\quad
+ \ell(b_{k,\lambda})\ge\frac1{2(kM_k)^k}.
+\end{equation}
+
+\begin{proposition}[Exact eventual support]\label{support}
+A continuous character $\chi$ of $\GG_K$ occurs at every sufficiently large $k$ in \eqref{fourier} if it is trivial on $D_x$, and never occurs otherwise.
+\end{proposition}
+\begin{proof}
+For a character trivial on $D_x$ all signs on $S_x$ agree. Apply Lemma~\ref{transfer} to its primary parts. If the common sign is negative, remove $\epsilon$ from the quadratic factor and use $e=1$ in the expansion. Otherwise use $e=0$ (also if $S_x$ is empty). The remaining quadratic factor is positive at the required positions. Realize each transfer as in Section~\ref{sec:factor}, and apply Lemma~\ref{small} to these finitely many inputs, including the adjusted quadratic. Use $a=1$ for them and $a=0$ to fill all unused positions. Now \eqref{lower} applies. The converse follows from the real-place calculation after Lemma~\ref{character}.
+\end{proof}
+
+\section{Exact fields and a single torsion value}\label{sec:single}
+
+For a finite abelian $L/K$ write $G=\Gal(L/K)$ and inflate its characters to $\GG_K$. Integrals over profinite groups below are probability means. For each algebraic term they are finite means. The coefficient at $\chi\in\widehat G$ of the orbit of $P_L y$ equals
+\begin{equation}\label{resolvent}
+ \frac1{|G|}\sum_{g\in G}\overline{\chi(g)}\,g(P_Ly)
+ =\int_{\GG_K}\overline{\chi(\sigma)}\,\sigma y\,d\sigma .
+\end{equation}
+This follows by averaging on fibres. If all these coefficients have $\ell>0$, then $P_L y$ is completely normal. Indeed the matrix $(gh(P_Ly))_{g,h\in G}$ becomes a convolution matrix after inverting its column labels, and its Fourier eigenvalues are the nonzero coefficients times $|G|$. Applying the embeddings to a putative $K$-linear relation proves independence. For any subgroup, the restricted coefficients are sums over characters with the indicated restriction, a nonempty set by finite duality. These sums still have $\ell>0$. This gives the same conclusion over the fixed field of every subgroup.
+
+\paragraph{A finite mean.} For $n\ge2$ put
+\begin{equation}\label{mean}
+ Y_n=\frac1{\varphi(n)}\sum_{a\in U_n}F(x,\zeta_n^a).
+\end{equation}
+Its constant part $2+\av_{a\in U_n}\zeta_n^a$ is rational and at least 1. Each $W_k$ in it has a positive rational mean for $2\le k\le n$, by Lemma~\ref{analytic} and cyclotomic invariance. Consequently if every character of $G$ occurs at some $2\le k\le n$, then $P_LY_n$ is completely normal. In particular this proves the reverse inclusion in \eqref{equality}: the field of the values is abelian, hence contains all their $K$-conjugates and all their normalized traces.
+
+\subsection{The exact field at a principal argument}
+
+Write $E_n^*$ for the compositum over $K$ of $K(i)$ and the cyclic fields cut out by the $\lambda_{m,P}$ for all $(m,P)\in\PP_k$, $2\le k\le n$. These characters are computed by \eqref{frob}. In fact each cyclic field is $K(C_{m,P}(x,1))$: in \eqref{gal} the coefficients of equal powers of $\lambda$ cannot cancel, since $\ell(R_a)>0$, and the first power occurs. Thus the stabilizer of the mean is exactly $\ker\lambda$. This definition of a field is for stating the answer, not for evaluating $F$.
+
+\begin{proposition}\label{exact}
+For $n\ge2$ and $q$ of order $n$ one has
+\begin{equation}\label{exactfield}
+ K(Y_n)=E_n^*,\qquad K(q,F(x,q))=E_n^*(q),\qquad K(F(x,\zeta_n))=E_n^*(\zeta_n).
+\end{equation}
+In particular $K(F(x,\zeta_n))\subseteq K(F(x,\zeta_{n'}))$ whenever $n\mid n'$.
+\end{proposition}
+\begin{proof}
+In a finite character expansion of an orbit, an automorphism fixes the value if and only if it is in the kernel of every character with nonzero coefficient. Indeed the orbit is then unchanged by its translation, and conversely this translation multiplies the coefficient of $\chi$ by $\chi(\sigma)$. Each $\lambda_{m,P}$ and $\epsilon$ occurs in \eqref{fourier}: take just one index 1 or the sign term, using zero indices elsewhere. Conversely all occurring characters are products of their powers. For $Y_n$ their coefficients cannot cancel across levels, by the positive rational means and \eqref{cone}. This gives the first identity. For $F(x,q)$ restrict the orbit to the subgroup fixing $q$. On this subgroup the $W_k(q)$ are positive scalars and $\ell(2+q)>0$. Even characters becoming equal upon restriction cannot cancel. This proves the second identity.
+
+To remove $q$ in the principal case, compare equal expressions $2+q+\sum_{k=2}^n d_k W_k(q)u_k$ and its primed version, with both coefficient lists bounded by 3 in modulus and both arguments unitary. Since $d_2\le1/128$ and $d_{k+1}\le d_k/8$, the tail from $j$ on is at most $6d_jW_j(q)$. The inequality $|1-q'|^2\le |1-q|^2+4|q-q'|$ then gives
+\begin{equation}\label{separation}
+ |q-q'|\le (3/26)|1-q|^2 .
+\end{equation}
+For $q=\zeta_n$, this is smaller than the distance $|1-q|$ to the nearest other $n$-th root. Apply this to any automorphism fixing the value, using $u_k=B_k$ and $u'_k=\sigma B_k$. Thus it fixes $\zeta_n$ too, proving the last identity.
+\end{proof}
+
+\subsection{Uniform control of the moving cyclotomic argument}
+
+\begin{lemma}\label{gauss}
+If $q$ is any primitive $n$-th root and $\nu$ any continuous character of $\GG_K$, then for each nonzero integer $h$,
+\begin{equation}\label{gaussineq}
+ \left|\int_{\GG_K}\nu(\sigma)(\sigma q)^h\,d\sigma\right|
+ \le\frac{d\sqrt{n\gcd(n,h)}}{\varphi(n)}\le\frac{d\sqrt{n|h|}}{\varphi(n)}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $\nu$ does not factor through the image $H\le U_n$ on $q$, the integral vanishes. Otherwise let $S(b)=\sum_{a\in H}\nu(a)q^{ab}$. Its absolute value is constant on $hH$. This orbit has size at least $|H|/\gcd(n,h)$, since multiplication by $h$ on $\Z/n$ has fibres of size at most $\gcd(n,h)$. Parseval gives $\sum_{b\bmod n}|S(b)|^2=n|H|$. Divide the resulting bound for $|S(h)|$ by $|H|\ge\varphi(n)/d$.
+\end{proof}
+
+Let $w_{k,0}=\CT W_k$. This is a positive integer, the sum of squares of the coefficients of $\prod_{j=1}^{k-1}(1-q^j)$. Put
+\[
+ A_\chi=2\one_{\chi=1}+\sum_{k\ge2}d_k w_{k,0} b_{k,\chi}.
+\]
+For any $\chi$ trivial on $D_x$, $\ell(A_\chi)>0$ by Proposition~\ref{support}. The absolute coefficient sum of $W_k$ is at most $4^{k-1}$ and its largest absolute frequency is $k(k-1)/2$. Applying Lemma~\ref{gauss} to each nonconstant frequency times each character in \eqref{fourier} gives
+\begin{equation}\label{error}
+ \left|\int\overline\chi(\sigma)\,\sigma F(x,q)\,d\sigma-A_\chi\right|
+ \le\frac{d\sqrt n}{\varphi(n)}\left(1+3\sum_{k\ge2}d_k k4^{k-1}\right)
+ <\frac{2d\sqrt n}{\varphi(n)}.
+\end{equation}
+Here $\sigma F$ is a \emph{finite} sum. For $k>n$ we add the identically zero function $W_k(\sigma q)\,\sigma B_k$ before separating its constant and nonconstant frequencies. The resulting series of bounds is absolutely convergent. No field automorphism is applied to an infinite analytic sum. The last inequality follows from $d_2=1/8!$ and $d_{k+1}/d_k\le16^{-k-1}$.
+
+Take $J\ge2$ such that all characters of $G$ occur at level $J$, and set $a_*=d_J/(2(JM_J)^J)$. Then $\ell(A_\chi)\ge a_*$ for all of them. Since $\varphi(n)\ge n^{3/4}/3$ (use $p-1\ge p^{3/4}$ for $p\ge5$ and retain factors $1/2,2/3$ at 2 and 3), one may take
+\begin{equation}\label{threshold}
+ n>(12d/a_*)^4 .
+\end{equation}
+Indeed $|\ell(z)|\le2|z|$. This proves complete normality of $P_L F(x,q)$ by \eqref{resolvent}. Also $K(F(x,q))/K$ is abelian and contains $P_L F(x,q)$, so contains $L$. The order bound is deliberately crude. A much smaller argument suffices for the mean \eqref{mean}, namely $n=J$.
+
+\begin{corollary}\label{uniform}
+For $n\ge (6d)^{28}$ and \emph{every} primitive $q$ of order $n$, $K(F(x,q))=E_n^*(q)$.
+\end{corollary}
+\begin{proof}
+Suppose $\sigma$ fixes $F(x,q)$ but $\theta_0=\sigma q/q$ has order $r>1$. Apply any $\tau\in\GG_K$ to the finite equality. By \eqref{separation},
+\[
+ |1-\tau\theta_0|\le(3/26)|1-\tau q|^2\le6/13 .
+\]
+Hence $\Re\int\tau\theta_0\,d\tau>1/2$ and Lemma~\ref{gauss} gives $r<R=(6d)^4$. On the other hand $|1-\tau\theta_0|\ge 1/r$ by root spacing. Therefore for every $\tau$,
+\[
+ \left|\sum_{j=0}^{R-1}(\tau q)^j\right|^2\le\frac4{|1-\tau q|^2}\le\frac{6r}{13}<R/2.
+\]
+Expanding the square and using Lemma~\ref{gauss} on each off-diagonal entry, its mean is at least $R-3dR^{5/2}n^{-1/4}\ge R/2$, a contradiction. Now apply the second identity of \eqref{exactfield}.
+\end{proof}
+
+\section{Computing the action from ground arithmetic}\label{sec:compute}
+
+\subsection{A local calculation without root choices}
+For a prime $\pp$ of norm $Q$, away from $m$, denominators and zeros of the $b_v$, the roots are unramified and units locally by separable reduction. One can collapse all the carries of \cite[Sections 3.5--3.6]{HHKK} into one floor per primitive index. In the ground residue algebra $(\Oa_K/\pp)[T]/\Phi_m(T)$ compute
+\begin{equation}\label{frob}
+ D_{Q,a}(T)=\prod_{v\in U_m}
+ \big(1+P(x,T^v)\big)^{\left\lfloor Q[av^{-1}]_m/m\right\rfloor}
+ = T^{Qa\,j(\Art(\pp))}.
+\end{equation}
+Indeed before reduction $D_{Q,a}(\zeta_m)=R_a^Q/R_{Qa}$, so \eqref{gal} gives the claimed equality at the reduction of $\zeta_m$. For $t\in U_m$, reindexing gives $D_{Q,a}(\zeta_m^t)=D_{Q,ta}(\zeta_m)$. Thus the identity holds at all primitive roots, which remain distinct, even if $\Phi_m$ splits over $K$.
+
+Take $a=Q^{-1}\bmod m$ and compare with the $m$ distinct powers of $T$. This needs $\varphi(m)$ modular powers, not a product of length $Q$ or numerical root matching. The sign $\epsilon$ at odd $Q$ is $(-1)^{(Q-1)/2}$ and the power on $q$ is $Q$ modulo its order at good primes.
+
+\subsection{The same action by analytic continuation}\label{sec:loop}
+For fixed $x$, the finite singularities to avoid in the $w$-plane are
+\[
+ \{1/2\}\ \cup\ \{-1/P(x,\zeta_m^v): (m,P)\in\PP_k,\ v\in U_m,\ k\ge2,\ P(x,\zeta_m^v)\ne0\}.
+\]
+They are locally finite since the latter have modulus $\ge100k^3$. Along any compact path avoiding them, all but finitely many levels use their original logarithms, bounded as in Lemma~\ref{analytic} with a constant depending on the path. Thus continuation is of the analytic function, not only a manipulation of formal symbols. At level $n$ only the singularities through $k=n$ matter for the special value. A positive winding about $-1/(b-1)$ adds $2\pi i$ to the log for $b$; put $t_1=0$. Include $b=-1$ for the square root. To realize $\sigma$, choose integer windings satisfying
+\begin{equation}\label{wind}
+ \sum_{v\in U_m} v^{-1} t_{b_v}\equiv j_{m,P}(\sigma)\pmod m\quad(k\le n),
+ \qquad (-1)^{t_{-1}}=\epsilon(\sigma).
+\end{equation}
+Equal $b$'s must share a winding, even between orders. For existence, lift $\sigma$ to the absolute Galois group; the individual radicals need not be abelian. For each $b$ take the lcm $l$ of the orders at its occurrences through level $n$ (2 for the sign). Use the chosen logarithm to take compatible $l$-th roots of $b$ and $\sigma^{-1}b$. The ratio $\sigma((\sigma^{-1}b)^{1/l})/b^{1/l}$ is $\zeta_l^{t_b}$ for some $t_b$. The list at each order is permuted by $\sigma$, so the logarithm choices are available and, for $b=1$, the ratio is 1. Thus $e_{\sigma,v}=t_{b_{cv}}\bmod m$, proving \eqref{wind}. For computation just solve these finite linear congruences, using \eqref{frob}. Equality and separation of the finite algebraic branch points are decidable by exact algebraic arithmetic. Give the solution its windings by joining the endpoint 1 to small circles and returning along the reversed joining paths, avoiding other singularities. Write $\mathcal M_t$ for this continuation at 1. We get the point rule
+\begin{equation}\label{point}
+ \sigma F(x,q)=\left.\mathcal M_t\FF(x,q^{c_n(\sigma)},w)\right|_{w=1}.
+\end{equation}
+It follows by multiplying $R_a$ by $\zeta_m^{a j}$ in the mean, not by applying $\sigma$ to a transcendental logarithm. Windings add and powers multiply. This rule uses a branch of a fixed analytic germ; it is not being asserted that powering $q$ alone is sufficient.
+
+\subsection{Finite projection and the OpenAI input}\label{sec:primes}
+Specify $L$ by a quotient $G$ of $\Cl_\mm(K)$, for a signed modulus $\mm$. All class groups required as input or computed below are over $K$. For $y=F(x,q)$ or $Y_n$ compute $V_g$ as the mean of the translates with label $g$ in $G$. On a common finite image of $\GG_K$ this is exactly $g(P_L y)$ by \eqref{resolvent}. Thus $\Art(\aaid)V_g=V_{[\aaid]g}$ for every ideal prime to $\mm_0$. An ideal bad for the formulas can be replaced by any word in good primes with the same class in $G$. At $g=1$ this gives the generator of Theorem~\ref{main}. If a defining polynomial is desired, take $\prod_{g\in G}(Z-V_g)$; its coefficients are in $K$ and it is irreducible by normality. The products and powers have specified algebraic branches, so ordinary exact algebraic-number arithmetic suffices, without guessing a recognition precision.
+
+Here are details on computing the mean without taking a compositum. By linearity expand $B_k$ just through the ordered $k$-tuples of $(m_i,P_i)$, leaving each $C_{m_i,P_i}$ intact. For a tuple at $k\le n$ use the joint image of the label in $G$, the $j_i$, and the cyclotomic power modulo $M=\lcm(4,n,m_1,\ldots,m_k)$. In this finite product use \eqref{gal} directly, or use \eqref{point} with a common image for the full sum. Marginalizing a uniform fibre gives a uniform fibre, so each tuple can use its own image. For $2+q$ the cyclotomic part suffices along with $G$.
+
+Let $H\ge\max(2,D,\max_\rho|\rho(\theta)|)$ be an integer with $\theta=Dx$ integral as above. Put
+\begin{align*}
+ E_i&=\prod_{v\in U_{m_i}}(8D)^k(1+P_i(x,\zeta_{m_i}^v))\in\Oa_K\setminus\{0\},\\
+ \mathfrak b&=\mm_0\,(M)^2\,\rad\big((2DM\prod_i E_i)\big).
+\end{align*}
+At primes outside the radical all the local tests are good. The shifts $j_i$ have exponents dividing $M$ and are unramified outside this radical. At a prime in it, units of depth $2v_\pp(M)+1$ are $M$-th powers by Hensel at 1, so these shifts vanish there on such units. The cyclotomic coordinate needs a different argument: its exponent need not divide $M$. It factors through the signed modulus $(M)$ with all real places, since arithmetic Frobenius acts by the absolute ideal norm modulo $M$, and a totally positive ray generator congruent to 1 modulo $(M)$ has norm congruent to 1 modulo $M$. This also accounts for the sign on $i$ since $4\mid M$. Including the prescribed target, the joint image therefore factors through the ray group modulo $\mathfrak b$ with all real places.
+
+Enumerate primes away from $\mathfrak b$ until their classes generate that group, then take the subgroup generated by their calculated tuples. This terminates by classical class field theory; testing generation uses only the finite ray group over $K$. It suffices as an unconditional algorithm. Alternatively, simultaneous character coverage can be checked by comparing characters on these generators, without comparing radicals. Section~\ref{sec:bound} gives a level not requiring even this coverage test.
+
+\begin{proposition}[Smaller prime test]\label{primes}
+The joint image for each tuple is generated by good degree-one primes of norm at most
+\begin{equation}\label{primebound}
+ (5A+2d+5)^2,\quad A=\log(|\disc K|\NT\mm_0)
+ +d\big(\log(2D)+3\log M+k^2\log(2(8H)^k)\big).
+\end{equation}
+In particular the bound is per tuple, not in the discriminant of the compositum of the entire grid.
+\end{proposition}
+\begin{proof}
+We give the argument used in the formalization. Write $D_K=\log|\disc K|$, $a=A-D_K$, $B=5A+2d+5$. Then $a\ge4.8d$ by $M\ge4$, so $B\ge31$. By \eqref{grid}, $|\NT E_i|\le(2(8H)^k)^{d\varphi(m_i)}$. Since $\sum_i\varphi(m_i)\le k^2$ and taking the radical cannot increase the norm, $\log\NT\mathfrak b\le a$.
+
+For any number field $E$ put $e=[E:\Q]$, $D_E=\log|\disc E|$. Use the weight
+\[
+ w_B(y)=\frac{\sqrt y}{B}\min\{\log y,\max(2\log B-\log y,0)\}\quad(y\ge1),
+ \qquad U_E=\sum_{\mathfrak q,j\ge1}\log\NT\mathfrak q\,w_B((\NT\mathfrak q)^j)
+\]
+where $\mathfrak q$ ranges over prime ideals and $j$ over positive integers. Its transform and the contribution of the two poles are
+\[
+ H(s)=\frac{(B^{s+1/2}-1)^2}{B(s+1/2)^2},\qquad P=H(0)+H(1).
+\]
+The bound needed is
+\begin{equation}\label{ordinaryestimate}
+ |U_E-P|\le \frac{(B+1)^2}{B}\left(\frac{D_E}{2}+\frac83-\frac45e\right)+5e .
+\end{equation}
+Here are details. Put $\Xi(s)=s(s-1)|\disc E|^{s/2}\Gamma_{\R}(s)^{r_1}\Gamma_{\C}(s)^{r_2}\zeta_E(s)$, with the removable values filled in. We use the continuation, functional equation, order bound, nonvanishing on $\Re s\ge1$ and Hadamard expansion in \cite{TC}. By uniqueness of continuation, the entire function in \cite{ERH} coincides off $1$ with $(s-1)\zeta_E(s)$. Reflection now places every zero of $\Xi$ on $\Re s=1/2$. Subtract the logarithmic derivatives of $\Xi$ at $3/2$ and $-1/2$ and take real parts. By reflection, with multiplicities,
+\[
+ \sum_\rho\frac1{|\rho+1/2|^2}=\Re\frac{\Xi'}{\Xi}(3/2)
+ \le D_E/2+8/3-4e/5.
+\]
+Indeed $\zeta'_E/\zeta_E(3/2)\le0$, and the two logarithmic gamma derivatives there are at most $-4/5$ and $-8/5$. These bounds follow from the Gauss series for the digamma function, $\psi(3/4)\le\psi(1)=-\gamma$ and $\psi(3/2)=2-2\log2-\gamma$.
+
+In the expansion of $-\zeta'_E/\zeta_E$ subtract the value at $3/2$ before summing the partial fractions. The resulting identity gives
+\[
+ U_E=P-\sum_\rho H(\rho)-r_1\sum_{j\ge0}H(-2j)-r_2\sum_{j\ge0}H(-j).
+\]
+For clarity, divide the series by $(s+1/2)^2$ on $\Re s=2$. In the inverse Laplace transform take the values at $2\log B,\log B,0$ with multipliers $1,-2/\sqrt B,1/B$. These annihilate both $e^{-t/2}$ and $te^{-t/2}$. The term $y^{-s}$ before division thus contributes $w_B(y)$, and $(s-z)^{-1}-(3/2-z)^{-1}$ contributes $H(z)$. The paired inverse terms after weighting by $e^{-2t}$ are bounded by $4e^{-t}/|z+1/2|^2$ for the zeros and gamma poles. This justifies the interchange; Fourier uniqueness on the vertical line identifies the continuous inverse transforms. Finally $|H(\rho)|\le(B+1)^2/(B|\rho+1/2|^2)$, $H(0)\le4$ and $H(-cj)\le1/(j(j+1))$ for $c=1,2$ and $j\ge1$. This proves \eqref{ordinaryestimate}.
+
+If the indicated primes generate a proper subgroup of the full signed ray group, let $Y$ be its fixed field, $r=[Y:K]\ge2$. Then $D_Y\le r(D_K+a)$ by the conductor--discriminant formula. All tested primes split completely. Positivity gives
+\[
+ rU_K\le U_Y+r(V+W),\qquad
+ V\le\tfrac34d\,\psi_{\rm Ch}(B),\qquad W\le 3a\log B/(2\cdot0.69),
+\]
+where $V$ counts the contribution of residue degree at least two and $W$ that of primes dividing $\mathfrak b$. Indeed $w_B\le3/4$, and in $V$ a power above $p$ with exponent $j$ requires $p^j\le B$. The sum of the residue degrees over $p$ is at most $d$. Here $\psi_{\rm Ch}(B)=\sum_{p^j\le B}\log p$. For $W$ there are at most $a/\log2$ distinct primes, each contributing at most $(3/2)\log B$.
+
+Applying \eqref{ordinaryestimate} twice and dividing by $r-1$ yields
+\[
+ P\le\frac{(B+1)^2}B(2D_K+a+8-16d/5)+20d+2(V+W).
+\]
+But $P/B\ge 4B/9-0.18$. For $d=1$, $V=0$ and the right side divided by $B$ is at most
+$1.07(2D_K+a+8-16d/5)+0.65+0.49a$.
+For $d\ge2$ we have $B\ge57$ and $\psi_{\rm Ch}(B)\le B\log4+2\sqrt B\log B\le 2.5B$; the corresponding upper bound is
+$1.04(2D_K+a+8-16d/5)+0.36d+3.75d+0.32a$.
+For the logarithmic terms use the tangent bounds for $\log B$ at $32$ and $64$ respectively. Both upper bounds are strictly smaller than $4B/9-0.18$ on substituting $B=5(D_K+a)+2d+5$ and $a\ge4.8d$. This contradiction proves generation of the full group and hence of the joint image.
+\end{proof}
+The December 25 Artin theorem \cite{OAI} together with \cite[Theorem 1.1]{Wes} gives another route. Neither result is assumed here. The proof uses the Dedekind case \cite{ERH} only in this proposition. It bounds prime norms, not the number of tuples or the running time of the prescription. No conjectural Stark unit is used.
+
+\section{An a priori sufficient level}\label{sec:bound}
+
+We give integer bounds to distinguish the point rule from an unbounded search for a suitable class field. They are intentionally large. Suppose the characters of the prescribed quotient $G$ kill $D_x$. Use $r=2|G|+2$ and set
+\[
+ D_0=|\disc K|^r2^{dr(r-1)},\qquad b=dr,\qquad l=\lceil\log_2 D_0\rceil,\qquad
+ W_*= (\NT\mm_0) r!\,D_0^{2r^2(l+b)}.
+\]
+Take $f$ as in Lemma~\ref{small}, and let $\rho_*>1$ be any rational lower bound for $|x_i|$ at real conjugates outside the closed unit disk (use 2 for an empty set). Define
+\begin{align*}
+ T_*&=D_0^r W_*^{3br},\qquad I_*=(2H)^{d(d-1)r}2^{dr(r-1)},\qquad B= I_* r T_*,\\
+ C&=dD^{d-1}(2H)^{d(d-1)/2}\,r2^{r(r-1)/2}.
+\end{align*}
+Use any $J\ge\max(d,r)$ such that
+\begin{equation}\label{J}
+ 2r C B d r H^{d-1}2^{-\lfloor3J/r\rfloor}
+ +2 C\rho_*^{-(J-d+1)}+(J+1)\|f\|_1 8^{-J}\le \frac1{100J^3}.
+\end{equation}
+Only rational comparisons and standard data of $K$ are needed. Doubling eventually succeeds.
+
+\begin{proposition}\label{level}
+All inflated characters of $G$ occur at level $J$ in \eqref{fourier}. Thus $n=J$ suffices for \eqref{mean}, $L\subseteq K(F(x,\zeta_n))$ for every $n\ge J$ by \eqref{exactfield}, and \eqref{threshold} is explicit for complete normality of individual projections.
+\end{proposition}
+\begin{proof}
+We detail the height estimates, following the finite-support strategy of \cite[Sections 4.5--4.6]{HHKK}. All cyclotomic orders required in Lemma~\ref{transfer} are at most $r$. Each $E_m$ and each intermediate field has degree at most $b$ and absolute discriminant at most $D_0$: bound the discriminant of the relative power basis by the product of squared differences of roots of unity, then use the tower formula. There are at most $2r^2$ fields needed since each cyclic subgroup has a generator.
+
+For a field of degree $a$ and absolute discriminant $D'$ the house ball and Minkowski's second theorem give $a$ independent integers of house $\le\sqrt{D'}$: the product of successive minima is at most $(2/\pi)^{r_2}\sqrt{D'}$ and each minimum is at least 1. The same first-minimum bound on an inverse ideal class gives an integral representative of norm at most $\sqrt{D'}$. Thus the class number is at most $D'\zeta_F(2)\le D'2^a$ by counting ideals of bounded norm. At most $l+b$ of those ideals generate, since each enlargement at least doubles the subgroup. Take an integer $W$ equal to $(\NT\mm_0) r!$ times the norms of such generators for all these fields. Then $W\le W_*$; no such fields or choices need be computed in the point rule. The places over $W$ and infinity meet the hypotheses of Lemma~\ref{transfer}, and contain the support of the correction from $i$.
+
+For each character $\psi$ obtained over $E_m$ (including $m=2$ over $K$), the cyclic field $T/E_m$ it cuts out has degree at most $m$. Its finite conductor divides $(W)^3$ by Hensel since $m\mid W$. The conductor--discriminant formula gives $|\disc T|\le D_0^r W_*^{3br}=T_*$. The map $z\mapsto\sum_{\sigma\in\Gal(T/E_m)}\psi(\sigma)^{-1}\sigma z$ is nonzero by independence of automorphisms. Apply it to one of the small basis elements just obtained on which it is nonzero. This gives an integral $y$ with $\sigma y=\psi(\sigma)y$ and house at most $r\sqrt{T_*}$. Use $u=y^m$ in the designated field component and 1 in the others.
+
+The resulting unit of the rational algebra is integral in its maximal order. The order $\mathcal R$ in Lemma~\ref{small} has absolute discriminant $I=|\disc(\Z[\theta])|^{\varphi(m)}|\disc\Phi_m|^d\le I_*$ by the tensor basis and root differences. Its index in the maximal order divides $I$. Thus multiplying by $I^m$ puts the unit in $\mathcal R$ without changing the character. Every coordinate of the archimedean $v$ in Lemma~\ref{small} now has modulus at least $1/B$. Rounding in that lemma changes each evaluation of $v$ by relative error at most
+\[
+ \eta=B d r H^{d-1}2^{-\lfloor3J/r\rfloor}.
+\]
+Under \eqref{J}, $r\eta\le1/2$, so raising to the $m$-th power introduces absolute error at most $e^{r\eta}-1\le2r\eta$ in the designated values $\pm1$.
+
+For interpolation in the $x_i$ the sum of coefficient norms of the Lagrange polynomials is at most $dD^{d-1}(2H)^{d(d-1)/2}$. Indeed the full product of pairwise distances of the $\theta_i$ is at least 1 by integrality of the discriminant. Bound all distances not involving $i$ by $2H$, rescale the $d-1$ remaining factors by $D$, and use $1+|x_j|\le 2H$ in the numerator. The same argument for primitive roots gives the second factor of $C$. This proves that $\|Q_J-L\|_1\le2rC\eta$. The last two terms of \eqref{J} bound $\|L^\sharp\|_1$ and the rounding error in the multiple of $f$. Hence the grid condition holds. The number of factors needed is at most the number of primary parts plus one, at most $r$. Apply the proof of Proposition~\ref{support}.
+\end{proof}
+
+\section{A noncyclotomic example at order five}\label{sec:example}
+
+Let $K=\Q(s)$ with $s=\sqrt3>0$, $a=700002$, $e=37$, $h=2^{14}$ and $p=a^2+e^2=490002801373$. Put
+\[
+ x=\frac{2he}{as+e},\qquad P(X,T)=XT/h,\qquad u=a+es/3.
+\]
+Then $0<x<1$ and its conjugate is less than $-1$. The pair $(3,P)$ is in $\PP_5$. Put $b=1+x\zeta_3/h$, $b'=1+x\zeta_3^2/h$. We have $ub=a+ie$, $ub'=a-ie$. For $A=C_{3,P}(x,1)$, $W=u(3A-1)$ satisfies
+\[
+ W^3-3pW-2ap=0.
+\]
+Indeed $R_1^3=b(b')^2$, $R_2^3=b^2 b'$ and $R_1R_2=bb'$ by the logs. The cubic is Eisenstein at $p$ and its discriminant is $3(6ep)^2$. Thus $L=K(W)$ is cyclic cubic over $K$ and the $S_3$ splitting field over $\Q$. The determinant of the embedding matrix of the three $A$'s is $-p/u^2$. The exact certificate \texttt{verify\_cubic.gp} proves primality, the conductor $(p)$, the ray quotient and the orientations of the arithmetic shifts. In particular the primes $(1+2s)$ and $(1-2s)$ above 11 generate the ray group and have shifts $2$ and $1$ respectively, although both are inert in $K(\zeta_3)/K$.
+
+This component detects a field in the \emph{full} value $F(x,\zeta_5)$, not merely in a list of candidate inputs. For $2\le k<5$ we have $8^k<100k^3$, hence $B_k=1+i$. The part below level 5 lies in $K(\zeta_{20})$, whose degree over $K$ divides 8. Its normalized trace to $L$ is a constant in $K$. Its real part plus imaginary part is positive: the mean of $2+\zeta_5$ is $2-1/4$ since $K\cap\Q(\zeta_5)=\Q$, and the remaining contribution is bounded in modulus by $3\sum_{k=2}^4 4^{k-1}d_k<1/10$. At level 5, $W_5(\zeta_5)=25$. Both nontrivial characters of $L/K$ occur in $B_5$ by the single factor above with $a$-index 1 or 2 and four zero indices. Their coefficients cannot cancel by \eqref{cone}. Thus $P_LF(x,\zeta_5)$ is completely normal, and $K(F(x,\zeta_5))$ contains this $S_3$ field. This argument requires no expansion of the fifth power of the full mean.
+
+The full order-five specialization is small enough to evaluate without enumerating the terms of that fifth power. At $k=5$ the integer coefficient vectors have $\ell^1$ norm at most 2. In dimension $s=6m$ their count is $1+2s(s+1)$, giving 4060 blocks altogether. The accompanying \texttt{verify\_level5.py} evaluates them all. For two degree-one primes, one of norm $1\bmod 60$ and the other $-1\bmod 60$, it checks \eqref{frob} at every frequency, identifies common branch values exactly in $\Q(\zeta_{60})$, and checks a single assignment of windings per prime against all equations \eqref{wind}. It then compares rigorous complex ball enclosures for the two ways of evaluating \eqref{point}. Overlap is a numerical consistency check, not the proof of that identity.
+
+\paragraph{Verification boundary.} The \href{https://github.com/fcescob/hilbert12/tree/\proofrev}{Lean project} proves the analytic, arithmetic, effective and example statements together in the theorem \src{Universal}{manuscript}. The generation theorem \src{Universal/Main}{hilbert12\_\allowbreak generation} chooses $x$ before quantifying over extensions. The proof uses the signed transfer and class field theory developments behind \cite{HHKK}. The separate proof of Proposition~\ref{primes} uses the Lean sources of \cite{ERH,TC} adapted to the pinned mathlib version. The finite computations in this section are independent checks; the formal proof does not take their outputs as hypotheses. The formal theorem concerns the interpretation specified in Section~1, not a judgment that this interpretation is the only one intended by Hilbert.
+
+The theorem \src{Universal/RationalArguments}{rational\_arguments} uses only mathlib notions in its statement. A single two-variable holomorphic function, periodic in its second variable, works for every embedded number field. For each target, every rational input of sufficiently large reduced denominator works. See \src{Audit}{Audit.lean} for the statements and run \texttt{sh verify.sh} from the project directory to build the proofs, report axioms and replay the logical declarations and their dependencies over Lean and mathlib.
+
+\begin{thebibliography}{9}
+\bibitem{Hilbert} D. Hilbert, \href{https://doi.org/10.1090/S0002-9904-1902-00923-3}{Mathematical problems}, trans. M. W. Newson, \emph{Bull. Amer. Math. Soc.} 8 (1902), 437--479, Problem 12.
+\bibitem{HHKK} W. Howe, G. Huffman, J. Kohlmeyer and L. Kruer, \href{https://hexagonmath.org/2612.02201v1}{Division points and arithmetic Frobenius for signed ray class fields}, Hexagon 2612.02201v1 (2026), especially Sections 3--4 and 8. \href{https://github.com/JENW1N/signed-ray-class-fields-lean}{Authors' separate Lean development}.
+\bibitem{CS} H. Cohen and P. Stevenhagen, \href{https://arxiv.org/abs/0802.3843}{Computational class field theory}, Sections 1 and 5.
+\bibitem{Milne} J. S. Milne, \href{https://www.jmilne.org/math/CourseNotes/CFT.pdf}{Class Field Theory}, in particular global reciprocity, functoriality and ray class fields.
+\bibitem{Habiro} S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, \href{https://people.mpim-bonn.mpg.de/scholze/Habiro.pdf}{The Habiro ring of a number field}, Section 1.3.
+\bibitem{Wes} B. Wesolowski, \href{https://doi.org/10.2140/obs.2019.2.461}{Generating subgroups of ray class groups with small prime ideals}, \emph{Open Book Series} 2 (2019), Theorem 1.1.
+\bibitem{ERH} OpenAI, \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/docs/384.md}{The extended Riemann hypothesis for Dedekind zeta functions}, December 11, 2026. Lean theorem \href{https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/NumberTheory/ExtendedRiemannHypothesis/Main.lean}{\texttt{dedekindZeta\_criticalLine}}.
+\bibitem{TC} The Tau Ceti contributors, \href{https://github.com/TauCetiProject/TauCeti/tree/b1f62893dc0edf54f08fcd82ee0a71ad9ed3fd70}{Tau Ceti}, Lean library, revision \texttt{b1f62893dc0e}. Dedekind zeta functions, gamma factors and Hadamard factorization.
+\bibitem{OAI} OpenAI, \href{https://github.com/openai/math/blob/main/preprints/Artin-holomorphy-and-positive-interpolation-December-25-2026/paper.pdf}{Artin holomorphy and positive interpolation}, December 25, 2026 edition, Theorem 1.1.
+\end{thebibliography}
+\end{document}

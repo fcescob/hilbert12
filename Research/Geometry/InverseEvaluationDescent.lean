@@ -9,7 +9,7 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits Filter NumberField
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
 /-- The image algebra of a point of a finite `K`-scheme is a finite extension of `K`. -/
-private lemma descend_finite_point {T : Scheme.{0}} (π : T ⟶ Spec (CommRingCat.of K))
+lemma descend_finite_point {T : Scheme.{0}} (π : T ⟶ Spec (CommRingCat.of K))
     [IsFinite π] (R : Spec (CommRingCat.of F) ⟶ T)
     (hR : R ≫ π = Spec.map (CommRingCat.ofHom (algebraMap K F))) :
     ∃ L : IntermediateField K F, FiniteDimensional K L ∧

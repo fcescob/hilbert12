@@ -73,21 +73,23 @@ private lemma extend_return {D : Type} [CommRing D] [IsDomain D] [ValuationRing 
   let l : S.commSq.LiftStruct := ⟨Z ≫ Y.ψ b, hl', hr'⟩
   exact congrArg CommSq.LiftStruct.l (u.uniq l)
 
+omit [IsProper Y.π] in
 /-- Work in the localization at `w`, with fraction field `L`. The congruence
 on integers makes the Galois action extend to this local ring. -/
-private lemma compare_at (P : Y.Pt L) (v : Place K) (w : Place L) (σ : Gal(L/K))
-    (hσ : FrobAt v w σ) (a : Id K) (hp : Y.act (primeId v * a) P = P)
+lemma compare_at_integral (P : Y.Pt L) (v : Place K) (w : Place L) (σ : Gal(L/K))
+    (hσ : FrobAt v w σ) (a : Id K)
     (D : Type) [CommRing D] [IsDomain D] [IsDiscreteValuationRing D]
     [Algebra (𝓞 L) D] [IsLocalization.AtPrime D w.asIdeal] [Algebra D L]
-    [IsScalarTower (𝓞 L) D L] [IsFractionRing D L] :
+    [IsScalarTower (𝓞 L) D L] [IsFractionRing D L]
+    (Z : Spec (CommRingCat.of D) ⟶ Y.X) (hl : sp (algebraMap D L) ≫ Z = P.val)
+    (hr : Z ≫ Y.π = sp ((algebraMap (𝓞 L) D).comp (algebraMap (𝓞 K) (𝓞 L))))
+    (hret : Z ≫ Y.ψ (primeId v * a) = Z) :
     Y.act (primeId v) P = Y.change σ.toAlgHom P := by
   let i := algebraMap (𝓞 L) D
   let j := i.comp (algebraMap (𝓞 K) (𝓞 L))
   let k := algebraMap D L
   have hki : ∀ z, k (i z) = algebraMap (𝓞 L) L z := fun z =>
     (IsScalarTower.algebraMap_apply (𝓞 L) D L z).symm
-  have hkj : k.comp j = (algebraMap K L).comp (algebraMap (𝓞 K) K) :=
-    RingHom.ext fun z => hki (algebraMap (𝓞 K) (𝓞 L) z)
   have hv : ∀ z ∈ v.asIdeal, j z ∈ maximalIdeal D := by
     have : w.asIdeal.LiesOver v.asIdeal := hσ.1
     intro z hz
@@ -113,7 +115,6 @@ private lemma compare_at (P : Y.Pt L) (v : Place K) (w : Place L) (σ : Gal(L/K)
     change k (τ (i z)) = σ (k (i z))
     rw [hτ, hki, hki]
     rfl
-  obtain ⟨Z, hl, hr, hret⟩ := extend_return Y P j hkj _ hp
   have he : Z ≫ Y.ψ (primeId v) = sp τ ≫ Z := by
     apply compare_integral Y v j hv Z hr a hret τ hτj
     intro F hF
@@ -139,7 +140,12 @@ theorem Model.compares_of_returns (Y : Model K) [IsProper Y.π] (P : Y.Pt L) (v 
   let D := Localization.subalgebra L w.asIdeal.primeCompl w.asIdeal.primeCompl_le_nonZeroDivisors
   have : IsDiscreteValuationRing D :=
     IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain (𝓞 L) w.ne_bot D
-  exact ReturnComparison.compare_at Y P v w σ hσ _ hp D
+  let j := (algebraMap (𝓞 L) D).comp (algebraMap (𝓞 K) (𝓞 L))
+  have hj : (algebraMap D L).comp j = (algebraMap K L).comp (algebraMap (𝓞 K) K) :=
+    RingHom.ext fun z => (IsScalarTower.algebraMap_apply (𝓞 L) D L
+      (algebraMap (𝓞 K) (𝓞 L) z)).symm
+  obtain ⟨Z,hl,hr,hret⟩ := ReturnComparison.extend_return Y P j hj _ hp
+  exact ReturnComparison.compare_at_integral Y P v w σ hσ _ D Z hl hr hret
 
 #print axioms Model.compares_of_returns
 end TorsionFields.Geometry

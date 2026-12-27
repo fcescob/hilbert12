@@ -3,13 +3,15 @@ import Research.Geometry.ChartTangentIntegral
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
 import Research.Geometry.ExactProper
+import Research.Geometry.OpenContainment
 import Research.Geometry.PolynomialMass
 import Research.Geometry.ProperGraphSections
 import Research.Geometry.SmoothCompletionJets
 
 /-! The exact proper-field classification and sharp dimension theorem.
 `ExactProperFields` uses all local regular functions and arbitrary proper flat
-models, with no smoothness hypothesis on the model or its fibers. -/
+models, with no smoothness hypothesis on the model or its fibers. The bound
+for fields of finite-orbit points also holds without properness. -/
 namespace TorsionFields.Geometry
 open AlgebraicGeometry IntermediateField
 
@@ -80,4 +82,9 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms exact_proper_fields
 #print axioms realizes_all_iff_contains
 #print axioms geometric_exponential_threshold
+#print axioms Model.OpenChart.exists_convergent_ray
+#print axioms RankTest.matrix_signedRay_kernel
+#print axioms KernelResidue.eventually_pairs
+#print axioms Model.universal_kernel
+#print axioms Model.finiteField_finiteOver_allRows
 end TorsionFields.Geometry

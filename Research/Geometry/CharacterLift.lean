@@ -31,12 +31,12 @@ theorem rayTuple_apply (α : principalRayUnits m) (τ : Emb K) :
   (exists_ray_principalUnit (ι.comp (j τ).toRingHom) hm
     (mem_principalRayUnits.mp α.property)).choose_spec
 
-private def rayConjugate (m : Modulus K) (σ : K →ₐ[ℚ] D) : principalRayUnits m →* Dˣ :=
+def rayConjugate (m : Modulus K) (σ : K →ₐ[ℚ] D) : principalRayUnits m →* Dˣ :=
   (Units.map σ.toMonoidHom).comp (principalRayUnits m).subtype
 
 variable [IsGalois ℚ D]
 
-private theorem independent_rayConjugates (m : Modulus K) {k : ℕ}
+theorem independent_rayConjugates (m : Modulus K) {k : ℕ}
     (s : Fin k → K →ₐ[ℚ] D) (hs : Function.Injective s) (r : ℕ) :
     ∃ x : Fin r → principalRayUnits m,
       Independent (fun i l => (rayConjugate m (s l) (x i) : D)) := by

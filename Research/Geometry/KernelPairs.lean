@@ -25,7 +25,7 @@ def exponent : ℕ := P.c * (RayClass.narrowInfiniteCongruenceSubgroup (K := K))
 theorem exponent_pos : 0 < P.exponent :=
   Nat.mul_pos P.pos (Nat.pos_of_ne_zero Subgroup.FiniteIndex.index_ne_zero)
 
-private lemma exists_principal_correction (hu : u ∈ localKernel S) (m : Modulus K) :
+lemma exists_principal_correction (hu : u ∈ localKernel S) (m : Modulus K) :
     ∃ α : Kˣ, IdeleGroup.principalIdele K α * u ^ P.exponent ∈
       RayClass.idelePrimeToModulusSubgroup (ideleModulus m) ∧
       ∀ n ∈ rowLattice S, character (fun i : Emb K => Units.map i.toMonoidHom α) n = 1 := by
@@ -55,23 +55,33 @@ private lemma exists_principal_correction (hu : u ∈ localKernel S) (m : Modulu
   · rw [← IdeleGroup.finiteComponent_apply,map_pow]
     exact Subgroup.pow_mem _ (hn _ hw) _
 
+/-- Pass from exact character identities and local sign and unit conditions
+to an actual pair of integral ideals in the prescribed ray class ratio. -/
+theorem pair_of_principal_correction (hu : u ∈ localKernel S) (m : Modulus K) {α : Kˣ}
+    (hα : IdeleGroup.principalIdele K α * u ∈
+      RayClass.idelePrimeToModulusSubgroup (ideleModulus m))
+    (hker : ∀ n ∈ rowLattice S, character (fun i : Emb K => Units.map i.toMonoidHom α) n = 1) :
+    ∃ a b : PrimeTo m, KernelRatio S (awayId a) (awayId b) ∧
+      idealClass m a / idealClass m b = ideleLabel m u := by
+  obtain ⟨a,b,he,hc⟩ := exists_ideal_pair _ hα
+  have hid : IdeleGroup.fractionalIdeal u = 1 := by
+    rw [← MonoidHom.mem_ker,IdeleGroup.fractionalIdeal_ker]
+    exact (mem_localKernel.mp hu).1
+  rw [map_mul,hid,mul_one] at he
+  rw [map_mul,ideleLabel_principal] at hc
+  refine ⟨a,b,⟨α,?_,hker⟩,hc.trans (one_mul (ideleLabel m u))⟩
+  rw [map_div]
+  have he' (c : PrimeTo m) : IdeleGroup.fractionalIdeal (idealIdele K (awayId c)) =
+      fractionalize m c := Units.ext (idealIdele_fractionalIdeal _)
+  rw [he',he',he]
+
 /-- A single positive power of the entire product of local kernels can be
 represented, at every signed level, by ideal ratios lying in the global kernel. -/
 theorem exists_kernel_pair (hu : u ∈ localKernel S) (m : Modulus K) :
     ∃ a b : PrimeTo m, KernelRatio S (awayId a) (awayId b) ∧
       idealClass m a / idealClass m b = ideleLabel m (u ^ P.exponent) := by
   obtain ⟨α,hα,hker⟩ := P.exists_principal_correction hu m
-  obtain ⟨a,b,he,hc⟩ := exists_ideal_pair _ hα
-  have hid : IdeleGroup.fractionalIdeal u = 1 := by
-    rw [← MonoidHom.mem_ker,IdeleGroup.fractionalIdeal_ker]
-    exact (mem_localKernel.mp hu).1
-  rw [map_mul,map_pow,hid,one_pow,mul_one] at he
-  rw [map_mul,ideleLabel_principal] at hc
-  refine ⟨a,b,⟨α,?_,hker⟩,hc.trans (one_mul (ideleLabel m (u ^ P.exponent)))⟩
-  rw [map_div]
-  have he' (c : PrimeTo m) : IdeleGroup.fractionalIdeal (idealIdele K (awayId c)) =
-      fractionalize m c := Units.ext (idealIdele_fractionalIdeal _)
-  rw [he',he',he]
+  exact pair_of_principal_correction ((localKernel S).pow_mem hu _) m hα hker
 
 end KernelProjector
 

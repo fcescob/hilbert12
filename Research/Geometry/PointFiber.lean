@@ -195,9 +195,10 @@ open AlgebraicGeometry CategoryTheory CategoryTheory.Limits NumberField
 
 variable {K : Type} [Field K] [NumberField K]
 
-/-- A closed fiber of a proper scheme all of whose residue fields are finite
+/-- A closed fiber of a separated finite-type scheme all of whose residue fields are finite
 consists of finitely many closed points. -/
-private theorem finite_special_fiber {X : Scheme.{0}} (f : X ⟶ Base K) [IsProper f]
+theorem finite_special_fiber {X : Scheme.{0}} (f : X ⟶ Base K) [IsSeparated f]
+    [LocallyOfFiniteType f] [QuasiCompact f]
     (v : Place K) (h : ∀ x : X, f x = ⟨v.asIdeal, inferInstance⟩ → Finite (X.residueField x)) :
     (f ⁻¹' {⟨v.asIdeal, inferInstance⟩}).Finite := by
   have : AlgebraicGeometry.IsNoetherian X :=
@@ -229,7 +230,7 @@ variable (Y : Model K)
 
 /-- At a residue-field point fixed by a positive iterate, Frobenius to
 that power is the identity on the residue field itself. -/
-private lemma finite_residue_of_fixed (v : Place K) {n : ℕ} (hn : 0 < n)
+lemma finite_residue_of_fixed (v : Place K) {n : ℕ} (hn : 0 < n)
     {L : Type} [Field L] (i : 𝓞 K →+* L) (hi : v.asIdeal ≤ RingHom.ker i)
     (P : Spec (CommRingCat.of L) ⟶ Y.X) [Mono P]
     (hP : P ≫ Y.π = Spec.map (CommRingCat.ofHom i))

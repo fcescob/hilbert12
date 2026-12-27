@@ -4,6 +4,9 @@ import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 import Mathlib.LinearAlgebra.Matrix.AbsoluteValue
 import Mathlib.NumberTheory.NumberField.Basic
 import Mathlib.RingTheory.IntegralClosure.IntegralRestrict
+import Mathlib.Topology.Algebra.Valued.NormedValued
+import Mathlib.RingTheory.Valuation.Integral
+import Mathlib.Analysis.Normed.Algebra.Ultra
 
 /-! A uniform upper bound for the p-adic order of a nonzero interpolation minor. -/
 noncomputable section
@@ -28,15 +31,18 @@ private lemma controlled_prod (f : Fin n → D) (h : ∀ i, Controlled (f i) c) 
   rw [map_prod]
   simpa only [Fintype.card_fin] using prod_bound (fun i => σ (f i)) (fun i => (h i).arch σ)
 
+variable {F : Type*} [NormedField F] [IsUltrametricDist F]
+
 omit [NumberField D] in
-private lemma padic_le_one (ι : D →+* ℚ_[p]) {z : D} (h : IsIntegral ℤ z) : ‖ι z‖ ≤ 1 := by
-  have hz : IsIntegral ℤ_[p] (ι z) := (h.map ι.toIntAlgHom).tower_top
-  obtain ⟨w, hw⟩ := IsIntegrallyClosed.isIntegral_iff.mp hz
-  rw [← hw]
-  exact w.property
+lemma padic_le_one (ι : D →+* F) {z : D} (h : IsIntegral ℤ z) : ‖ι z‖ ≤ 1 := by
+  let v := NormedField.valuation (K := F)
+  have hz : IsIntegral v.integer (ι z) := (h.map ι.toIntAlgHom).tower_top
+  exact (Valuation.integer.integers v).isIntegral_iff_v_le_one.mp hz
+
+variable [NormedAlgebra ℚ_[p] F]
 
 /-- The integral norm is divisible by the element, even without a Galois hypothesis. -/
-private lemma order_le (ι : D →+* ℚ_[p]) {z : D} (h : Controlled z c) (hz : z ≠ 0)
+private lemma order_le (ι : D →+* F) {z : D} (h : Controlled z c) (hz : z ≠ 0)
     {m : ℕ} (hm : ‖ι z‖ ≤ (p : ℝ)⁻¹ ^ m) : m ≤ c * Fintype.card (D →ₐ[ℚ] ℂ) := by
   let a : 𝓞 D := ⟨z, h.integral⟩
   let N := Algebra.intNorm ℤ (𝓞 D) a
@@ -47,13 +53,14 @@ private lemma order_le (ι : D →+* ℚ_[p]) {z : D} (h : Controlled z c) (hz :
     rw [he, Int.cast_zero] at hN
     exact (Algebra.norm_ne_zero_iff.mpr hz) hN.symm
   obtain ⟨w, hw⟩ := Algebra.dvd_algebraMap_intNorm_self ℤ (𝓞 D) a
-  have hdiv : (N : ℚ_[p]) = ι z * ι (w : D) := by
+  have hdiv : (N : F) = ι z * ι (w : D) := by
     let f := ι.comp (algebraMap (𝓞 D) D)
     have he : f (N : 𝓞 D) = f (a * w) := congrArg f hw
     rw [map_intCast, map_mul] at he
     exact he
   have hdvd : (p : ℤ) ^ m ∣ N := by
-    rw [← Padic.norm_int_le_pow_iff_dvd, zpow_neg, zpow_natCast, ← inv_pow, hdiv, norm_mul]
+    rw [← Padic.norm_int_le_pow_iff_dvd, zpow_neg, zpow_natCast, ← inv_pow,
+      ← norm_algebraMap' F (N : ℚ_[p]), map_intCast, hdiv, norm_mul]
     exact (mul_le_of_le_one_right (norm_nonneg _) (padic_le_one ι w.isIntegral_coe)).trans hm
   have hlo : p ^ m ≤ N.natAbs := by
     apply Nat.le_of_dvd (Int.natAbs_pos.mpr hN0)
@@ -131,9 +138,9 @@ private lemma controlled_det (A : Matrix (Box n L) (Box n L) D)
   rw [pow_mul, pow_add, mul_pow]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast hf) (by positivity)
 
-/-- At every embedding into `ℚ_[p]`, the order of a nonzero interpolation minor is
-bounded by a constant times the number of columns times the two box widths. -/
-theorem minor_height (ι : D →+* ℚ_[p]) (x : Fin r → Fin n → D) :
+/-- In every normed extension of `ℚ_[p]`, the order of a nonzero interpolation
+minor is bounded by the number of columns times the two box widths, up to a constant. -/
+theorem minor_height (ι : D →+* F) (x : Fin r → Fin n → D) :
     ∃ C : ℕ, ∀ {L S : ℕ}, 0 < L → 0 < S → ∀ u : Box n L → Box r S,
       (minor x u).det ≠ 0 → ∀ m : ℕ, ‖ι (minor x u).det‖ ≤ (p : ℝ)⁻¹ ^ m →
         m ≤ C * L ^ n * S * L := by

@@ -15,7 +15,7 @@ theorem not_inRank {D : Type} [Field D] [NumberField D] {n k p : ℕ} [Fact p.Pr
     (ι : D →+* ℚ_[p]) {x : Fin (tests n) → Fin n → D} (h : Independent x) (hk : k < n) :
     ¬ InRank ι x k := by
   intro hr
-  obtain ⟨C,hC⟩ := minor_height ι x
+  obtain ⟨C,hC⟩ := minor_height (p := p) ι x
   obtain ⟨s,hbox,hs,hlarge⟩ := (h.no_zero_box.and ((eventually_ge_atTop 2).and
     (eventually_gt_atTop (2*C*(n+1))))).exists
   obtain ⟨u,hu⟩ := exists_nonzero_minor x hbox

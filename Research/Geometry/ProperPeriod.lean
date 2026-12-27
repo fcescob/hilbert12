@@ -20,15 +20,14 @@ private lemma cancel_coprime {u r e : Ideal (𝓞 K)} (hc : u ⊔ e = ⊤)
   rwa [hc,Ideal.top_mul] at h
 
 namespace Model
-variable (Y : Model K) [IsProper Y.π]
+variable (Y : Model K)
 
-/-- On a point returning at all primes away from `m`, every ideal prime to
-`m` acts via the arithmetic Artin equivalence if its field is in the ray field. -/
-theorem act_away {m : Modulus K} (E : IntermediateField K ℂ)
-    [FiniteDimensional K E] [IsGalois K E] (hle : E ≤ ray m) (Q : Y.Pt E)
-    (hret : ∀ v : Place K, ¬m.finite ≤ v.asIdeal → Y.Returns Q v) (u : PrimeTo m) :
+/-- Comparisons at the primes away from `m` determine the full prime-to-`m`
+action, without any properness hypothesis. -/
+theorem act_away_of_compares {m : Modulus K} (E : IntermediateField K ℂ)
+    [NumberField E] [FiniteDimensional K E] [IsGalois K E] (hle : E ≤ ray m) (Q : Y.Pt E)
+    (hcmp : ∀ v : Place K, ¬m.finite ≤ v.asIdeal → Y.Compares Q v) (u : PrimeTo m) :
     Y.act (awayId u) Q = Y.change (Ray.label hle (idealClass m u)).toAlgHom Q := by
-  have : NumberField E := NumberField.of_module_finite K E
   refine primeTo_induction_on_prime (Q := fun a =>
     Y.act (awayId a) Q = Y.change (Ray.label hle (idealClass m a)).toAlgHom Q) u ?_ ?_
   · rw [map_one,map_one,Y.change_one]
@@ -39,9 +38,19 @@ theorem act_away {m : Modulus K} (E : IntermediateField K ℂ)
   obtain ⟨w,hw⟩ := exists_place_above E v
   have hs : FrobAt v w (Ray.label hle (idealClass m p)) :=
     ⟨hw,(Ray.frobenius hle p hp w.asIdeal w.isPrime hw.over.symm).2⟩
-  have hcmp := Y.compares_of_returns Q v (hret v hv) w _ hs
   rw [map_mul,map_mul,show awayId (p*a) = primeId v * awayId a from rfl,Y.act_mul,
-    hcmp,← Y.change_act,ha,Y.change_mul]
+    hcmp v hv w _ hs,← Y.change_act,ha,Y.change_mul]
+
+variable [IsProper Y.π]
+
+/-- On a point returning at all primes away from `m`, every ideal prime to
+`m` acts via the arithmetic Artin equivalence if its field is in the ray field. -/
+theorem act_away {m : Modulus K} (E : IntermediateField K ℂ)
+    [FiniteDimensional K E] [IsGalois K E] (hle : E ≤ ray m) (Q : Y.Pt E)
+    (hret : ∀ v : Place K, ¬m.finite ≤ v.asIdeal → Y.Returns Q v) (u : PrimeTo m) :
+    Y.act (awayId u) Q = Y.change (Ray.label hle (idealClass m u)).toAlgHom Q := by
+  have : NumberField E := NumberField.of_module_finite K E
+  exact Y.act_away_of_compares E hle Q (fun v hv => Y.compares_of_returns Q v (hret v hv)) u
 
 private lemma conductor_bound {P : Y.Pt ℂ} (hd : Y.Defined P) (h : Y.FiniteOrbit P)
     {f : Modulus K} (hf : Y.pointField P ≤ ray f) (B : Id K)

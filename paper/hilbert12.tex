@@ -5,12 +5,12 @@
 \usepackage{xcolor,fancyhdr}
 \definecolor{ink}{RGB}{26,68,101}
 \usepackage[colorlinks,linkcolor=ink,citecolor=ink,urlcolor=ink,bookmarksnumbered]{hyperref}
-\hypersetup{pdftitle={One holomorphic function for abelian extensions},
+\hypersetup{pdftitle={Hilbert's twelfth problem: a solution to an analytic formulation},
   pdfauthor={Francesco Baccetti},
-  pdfsubject={Torsion specializations, arithmetic continuation and exact ray projections}}
+  pdfsubject={One holomorphic function for abelian extensions of every number field}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\scshape Abelian extensions}
+\fancyhead[L]{\small\scshape Hilbert's twelfth problem}
 \renewcommand{\sectionmark}[1]{\markboth{#1}{}}
 \fancyhead[R]{\small\itshape\nouppercase{\leftmark}}
 \fancyfoot[C]{\small\thepage}
@@ -18,7 +18,7 @@
 \setlength{\parindent}{1.25em}
 \clubpenalty=10000 \widowpenalty=10000 \displaywidowpenalty=10000
 \raggedbottom
-\usepackage{enumitem}
+\usepackage{enumitem,needspace}
 \setlist{itemsep=2pt,topsep=4pt}
 \setlength{\emergencystretch}{2em}
 \numberwithin{equation}{section}
@@ -34,14 +34,15 @@
 \DeclareMathOperator{\Gal}{Gal}\DeclareMathOperator{\Art}{Art}\DeclareMathOperator{\Cl}{Cl}\DeclareMathOperator{\disc}{disc}
 \DeclareMathOperator{\cor}{cor}\DeclareMathOperator{\Tr}{Tr}\DeclareMathOperator{\rad}{rad}\DeclareMathOperator{\lcm}{lcm}
 \DeclareMathOperator{\CT}{CT}\DeclareMathOperator{\ord}{ord}\DeclareMathOperator{\av}{av}
-\newcommand{\proofrev}{v1.0.0}
+\newcommand{\proofrev}{v1.0.1}
 \newcommand{\src}[2]{\href{https://github.com/fcescob/hilbert12/blob/\proofrev/#1.lean}{\texttt{#2}}}
 \begin{document}
 \thispagestyle{plain}
 \begin{center}
-  {\LARGE\bfseries One holomorphic function for abelian extensions\par}
+  {\LARGE\bfseries Hilbert's twelfth problem:\\[3pt]
+  a solution to an analytic formulation\par}
   \vspace{4pt}
-  {\large Torsion specializations, arithmetic continuation and exact ray projections\par}
+  {\large One holomorphic function for abelian extensions\par}
   \vspace{9pt}
   {\large Francesco Baccetti\par}
   {\itshape Research conducted with GPT-6.3 Astra\par}
@@ -49,7 +50,7 @@
   {\small December 2026\par}
 \end{center}
 \begin{abstract}
-We give a function $F(X,q)$ on $|X|<1$, $q\ne0$, defined without a number field or a list of extensions. Fix a number field $K\subset\C$ and a primitive element $x$ in the unit disk with at most one real conjugate in the closed disk. All $F(x,\zeta)$ at roots of unity belong to $K^{\ab}$. Given a finite abelian $L/K$, for \emph{every} root of unity of sufficiently large order the field $K(F(x,\zeta))$ contains $L$. In fact the normalized trace to $L$ is completely normal. We give an effective bound, a smaller finite averaging prescription, and a reciprocity law by powering and analytic continuation. For arbitrary $x$ we compute exactly the loss at the real places.
+We solve an analytic formulation of Hilbert's twelfth problem by constructing one holomorphic function whose special values generate the maximal abelian extension of every number field. The formula for $F(X,q)$ on $|X|<1$, $q\ne0$, uses neither a number field nor a list of extensions. For each number field $K\subset\C$ we choose a primitive element $x$ in the unit disk with at most one real conjugate in the closed disk. All $F(x,\zeta)$ at roots of unity belong to $K^{\ab}$. For each finite abelian extension $L/K$, \emph{every} root of unity $\zeta$ of sufficiently large order gives a field $K(F(x,\zeta))$ containing $L$. The normalized trace to $L$ is completely normal. We give an effective bound, a finite averaging prescription at smaller orders and a reciprocity law by powering and analytic continuation. For arbitrary primitive $x$ in the disk we determine exactly which real places restrict generation.
 
 The arithmetic input is the circular radical and transfer method of Howe, Huffman, Kohlmeyer and Kruer. The new steps use a field-independent dyadic grid, a signed approximation argument and a uniform bound for the interaction between cyclotomic motion and character projection. A separate small-prime estimate compares two ordinary Dedekind zeta functions using OpenAI's formal critical-line theorem. The generation result does not use this estimate. A Lean development accompanies the paper.
 \end{abstract}
@@ -69,6 +70,7 @@ where $c_v$ is complex conjugation at $v$ in the abelian quotient. This finite g
 \end{equation}
 This notation is for the proof. Section~\ref{sec:compute} computes the result without first constructing $L$ or $L(y)$. Completely normal means normal over every intermediate field, including $K$.
 
+\Needspace{6\baselineskip}
 \begin{theorem}\label{main}
 The single function $F$ of \eqref{function} below has the following properties.
 \begin{enumerate}[label=\textup{(\roman*)}]

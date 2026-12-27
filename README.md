@@ -1,12 +1,14 @@
-# One holomorphic function for abelian extensions
+# Hilbert’s twelfth problem: a solution to an analytic formulation
 
 **Francesco Baccetti** · Research conducted with GPT-6.3 Astra
 
 [Paper (PDF)](paper/hilbert12.pdf) · [LaTeX](paper/hilbert12.tex) · [Formal statements](Audit.lean)
 
-We give a single holomorphic function, periodic in its second variable, that works for every number field embedded in the complex numbers. For each field $K$, choose one primitive element $x$ before specifying an extension. At rational arguments $t$, each value $G(x,t)$ generates a finite abelian extension of $K$. For every finite abelian extension $L/K$, **every** rational argument of sufficiently large reduced denominator gives a field containing $L$. The normalized trace to $L$ generates it and is a normal basis generator over every intermediate field.
+Over the rationals, the values of the exponential $e^{2\pi i t}$ at rational arguments generate the maximal abelian extension. Hilbert’s twelfth problem asks what can play the same role over other number fields.
 
-This is an analytic formulation of Hilbert’s twelfth problem. The [Lean statement](Audit.lean) specifies what is proved. It does not impose automorphy or assert a formula for Stark units. The manuscript has not been peer reviewed.
+We construct **one holomorphic function for all number fields**. For each field $K$ embedded in the complex numbers, choose one primitive element $x$ before specifying an extension. At rational arguments $t$, each value $G(x,t)$ generates a finite abelian extension of $K$. For every finite abelian extension $L/K$, **every** rational argument of sufficiently large reduced denominator gives a field containing $L$. The normalized trace to $L$ generates it and is a normal basis generator over every intermediate field.
+
+The [Lean statement](Audit.lean) specifies the formulation we resolve. It does not impose automorphy or assert a formula for Stark units. The manuscript has not been peer reviewed.
 
 ## Proof outline
 

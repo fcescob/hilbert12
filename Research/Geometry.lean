@@ -1,31 +1,20 @@
+import Research.Geometry.BlockTest
 import Research.Geometry.BranchMassChart
-import Research.Geometry.CMAffineCover
-import Research.Geometry.CMCorrects
-import Research.Geometry.CMNormDivisor
-import Research.Geometry.CMWord
-import Research.Geometry.ChartBasisChange
+import Research.Geometry.CMRealization
 import Research.Geometry.ChartTangentIntegral
-import Research.Geometry.ChartTangentSeparateGlobal
 import Research.Geometry.ComponentPowers
 import Research.Geometry.Dimension
 import Research.Geometry.DividedDetDifferentials
 import Research.Geometry.DividedDetPBasis
-import Research.Geometry.ExceptionalNormalLocus
-import Research.Geometry.FiniteOrbitDense
+import Research.Geometry.FiniteOrbitDenseTangent
 import Research.Geometry.InverseJetSchemePoints
-import Research.Geometry.LinearizedJets
-import Research.Geometry.MovingWeight
-import Research.Geometry.NormalAnchor
+import Research.Geometry.JetIntegration
 import Research.Geometry.PolynomialMass
 import Research.Geometry.ProperGraphSections
+import Research.Geometry.RecurringRow
 import Research.Geometry.SmoothCompletionJets
-import Research.Geometry.SplitChartExistence
-import Research.Geometry.SplitChartUnramifiedUnit
-import Research.Geometry.TowerInjectiveJets
-import Research.Geometry.TowerSemisimple
-import Research.Geometry.Transient
-import Research.Geometry.UniformModelOpen
-import Research.Geometry.WildFrobenius
+import Research.Geometry.TangentDimension
+import Research.Geometry.TowerEigenbasis
 
 /-! Scheme-theoretic results for the exact periodic-field problem. The target
 `ExactProperFields` uses all local regular functions and arbitrary proper flat
@@ -79,11 +68,19 @@ theorem periodic_iff_terminal_preimage (Y : Model K) [IsProper Y.Ï€] (P : Y.Pt â
 #print axioms Model.SplitChart.Diagonal.not_sq_dvd_value_prime
 #print axioms Model.eventually_act_of_jets_on_geometric_inverse
 #print axioms Model.eigenbasis_of_towerTests
+#print axioms Model.exists_allowed_of_splitCharts
+#print axioms Model.jetsTendstoId_of_tangentMatrix
+#print axioms Model.rowFields_le_of_recurring
 #print axioms CMModel.GoodModel.special_centralizer
 #print axioms CMModel.existsUnique_linear_extension
 #print axioms CMModel.hasInvariantAffineCover
 #print axioms CMModel.exists_comparisons
 #print axioms CMModel.word_list
+#print axioms CMModel.exists_formula
+#print axioms CMModel.HasFormula.frobenius
+#print axioms CMModel.HasFormula.periodicField
+#print axioms HalfRow.proper_model
+#print axioms Classified.realizes
 #print axioms integral_test
 #print axioms exponential_threshold
 end TorsionFields.Geometry

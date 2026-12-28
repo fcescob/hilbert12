@@ -21,11 +21,12 @@ import Research.InverseDensity
 import Research.Orbifold
 import Research.TowerLifting
 import Research.Geometry
+import Research.Combined
 
-/-! The integer-sampling theorems and the geometric classification are
-independent results. See `Geometry.exact_proper_fields` for whole periodic
-fields, `Geometry.geometric_criterion` for containment without properness,
-and `Geometry.sharp_cm_dimension` for the sharp dimension bound. -/
+/-! `TorsionFields.hilbert12_combined` solves the external combined formulation.
+The integer-sampling theorems and geometric classification are independent results.
+See `Geometry.exact_proper_fields` for whole periodic fields and
+`Geometry.geometric_criterion` for containment without properness. -/
 noncomputable section
 namespace TorsionFields
 open IntermediateField Hilbert12

@@ -60,7 +60,17 @@ def main (args : List String) : IO Unit := do
              `TorsionFields.Ground.short_plan, `TorsionFields.Five.example_verified] do
     unless roots.contains n do throw <| IO.userError s!"missing root theorem: {n}"
   if research then
+    let some (.thmInfo proof) := src.toKernelEnv.find? `TorsionFields.hilbert12_combined
+      | throw <| IO.userError "missing combined theorem"
+    unless proof.type == .const `Hilbert12.Hilbert12Combined [] do
+      throw <| IO.userError "the combined proof must prove the external proposition directly"
     for n in #[`TorsionFields.RayWave.integer_arguments,
+               `TorsionFields.hilbert12_combined,
+               `TorsionFields.Combined.classical_cm,
+               `TorsionFields.Combined.j_weber_ray,
+               `TorsionFields.Combined.entire_recipe,
+               `TorsionFields.Combined.hit_iff,
+               `TorsionFields.Combined.eventually_separates,
                `TorsionFields.RayWave.integer_lattice,
                `TorsionFields.RayWave.Code.signed_samples,
                `TorsionFields.RayWave.Code.simultaneous_trace,
@@ -197,6 +207,23 @@ def main (args : List String) : IO Unit := do
     let some i := src.getModuleIdxFor? n | throw <| IO.userError s!"no module for {n}"
     origins := origins.insert src.header.moduleNames[i.toNat]!
     needed := needed.insert n (src.toKernelEnv.find? n).get!
+  if research then
+    -- Check the proof *against* the original definitions. The class-field
+    -- library is not imported into the kernel in which we replay them.
+    let published ← importModules #[{module := `PublishedCombined}] {}
+    let (spec, _) ← proofClosure published.toKernelEnv #[`Hilbert12.Hilbert12Combined]
+    let mut count := 0
+    for n in spec do
+      if base.contains n then continue
+      let some i := published.getModuleIdxFor? n | throw <| IO.userError s!"unowned specification constant: {n}"
+      unless published.header.moduleNames[i.toNat]! == `PublishedCombined do
+        throw <| IO.userError s!"unexpected dependency of the standalone problem: {n}"
+      needed := needed.insert n (published.toKernelEnv.find? n).get!
+      count := count + 1
+    unless count > 0 && spec.contains `Hilbert12.Hilbert12Combined do
+      throw <| IO.userError "empty published problem"
+    origins := origins.insert `PublishedCombined
+    IO.println s!"Using {count} independently compiled declarations from the published Hilbert12Combined."
   for n in roots do
     unless needed.contains n do throw <| IO.userError s!"base already contained {n}"
   IO.println s!"Replaying {needed.size} declarations from {origins.size} modules over Lean and mathlib."
